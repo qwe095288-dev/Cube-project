@@ -18,15 +18,26 @@ h1{font-size:22px;font-weight:700;margin:0}
 .banner.warn{display:block;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
 .banner.bad{display:block;background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad)}
 .search{position:relative}
-#q{width:100%;font-size:17px;min-height:52px;padding:12px 48px 12px 16px;border-radius:12px;
-border:1px solid var(--line);background:var(--card);color:var(--text)}
+#q{width:100%;font-size:17px;min-height:56px;padding:12px 48px 12px 16px;border-radius:14px;
+border:1px solid var(--line);background:var(--card);color:var(--text);outline:none}
+#q:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
 #clear{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;
 color:var(--muted);font-size:17px;display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 24px}
+.paygrid button{min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);
+background:var(--card);color:var(--text);font-size:15px;font-weight:700;text-align:left}
+.paygrid button small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.paygrid button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.paygrid button.on small{color:var(--accent)}
+.paylabel{font-size:15px;font-weight:700;margin:0}
+.paylabel span{color:var(--warn);font-size:13px;font-weight:700}
+.payline{font-size:15px;font-weight:700;margin-top:8px;line-height:1.5}
+#top .payline{font-size:17px}
 .chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
 background:var(--card);color:var(--text);font-size:15px}
 #top{display:none;background:var(--accent-bg);border-left:3px solid var(--accent);
-border-radius:8px;padding:16px;margin-bottom:24px}
+border-radius:14px;padding:20px 16px;margin-bottom:24px}
 #top .plan{font-size:34px;font-weight:700;line-height:1.2}
 #top .rate{font-size:17px;margin-top:4px;font-variant-numeric:tabular-nums}
 #top .hint{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
@@ -80,6 +91,18 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:24px}
 </div>
 <div class="chips" id="chips"></div>
 
+<p class="paylabel">付款方式 <span>▲ 選錯回饋直接變 0.3%</span></p>
+<div class="paygrid" id="payGrid">
+<button data-pay="direct">實體卡／Apple Pay<small>等國際 Pay</small></button>
+<button data-pay="quanpay">全支付<small>綁 CUBE 卡</small></button>
+<button data-pay="pxpay">PX Pay<small>綁 CUBE 卡</small></button>
+<button data-pay="open">OPEN 錢包<small>7-ELEVEN</small></button>
+<button data-pay="famipay">My FamiPay<small>全家</small></button>
+<button data-pay="taishanpay">台塑石油 Pay<small>台塑加油站</small></button>
+<button data-pay="third">LINE Pay／街口等<small>第三方支付</small></button>
+<button data-pay="unknown">還沒決定<small>先看全部方案</small></button>
+</div>
+
 <div id="top"></div>
 <div id="results"></div>
 
@@ -89,19 +112,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:24px}
 <div class="seg" id="levelSeg">
 <button data-v="1">Level 1 · 2%</button><button data-v="2">Level 2 · 3%</button><button data-v="3">Level 3 · 3.3%</button>
 </div>
-<div class="row">
-<div><label>付款方式</label><select id="pay">
-<option value="unknown">還沒決定</option>
-<option value="direct">實體卡／Apple Pay</option>
-<option value="quanpay">全支付綁 CUBE 卡</option>
-<option value="pxpay">PX Pay 綁 CUBE 卡</option>
-<option value="open">OPEN 錢包</option>
-<option value="famipay">My FamiPay</option>
-<option value="taishanpay">台塑石油 Pay</option>
-<option value="third">LINE Pay／街口等</option>
-</select></div>
-<div><label>金額（選填，算點數）</label><input type="number" id="amount" inputmode="numeric" placeholder="NT$"></div>
-</div>
+<label>金額（選填，算點數）</label><input type="number" id="amount" inputmode="numeric" placeholder="NT$">
 <label>權益期間</label>
 <select id="period">
 <option value="auto">自動（依今天日期）</option>
@@ -350,12 +361,22 @@ if (typeof module !== "undefined") module.exports = { CUBE_META, ENTRIES, recomm
 </script>
 <script>
 var $ = function(id){return document.getElementById(id)};
-var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPlan: null };
+var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPlan: null,
+  pay: localStorage.getItem("cubePay")||"unknown" };
 ["711","全聯","餐廳","百貨","海外實體","酷澎"].forEach(function(c){
   var b=document.createElement("button"); b.textContent=c;
   b.onclick=function(){$("q").value=c; run();}; $("chips").appendChild(b);
 });
 $("clear").onclick=function(){$("q").value=""; run(); $("q").focus();};
+function paintPay(){
+  document.querySelectorAll("#payGrid button").forEach(function(b){
+    b.className = b.dataset.pay===state.pay ? "on" : "";
+  });
+}
+document.querySelectorAll("#payGrid button").forEach(function(b){
+  b.onclick=function(){ state.pay=b.dataset.pay;
+    localStorage.setItem("cubePay", state.pay); paintPay(); run(); };
+});
 function paintLevel(){
   document.querySelectorAll("#levelSeg button").forEach(function(b){
     b.className = parseInt(b.dataset.v,10)===state.level ? "on" : "";
@@ -363,7 +384,7 @@ function paintLevel(){
 }
 document.querySelectorAll("#levelSeg button").forEach(function(b){
   b.onclick=function(){ state.level=parseInt(b.dataset.v,10);
-    localStorage.setItem("cubeLevel", state.level); paintLevel(); run(); };
+    localStorage.setItem("cubeLevel", state.level); paintLevel(); paintPay(); run(); };
 });
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -384,14 +405,12 @@ function run(){
     banner.textContent="■ 今天已切換過方案，每天限切一次，今天無法再改。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-20 v2";
-  var paySel = $("pay");
-  $("sum").textContent = "Level " + state.level + " · " +
-    paySel.options[paySel.selectedIndex].text +
+    " · 介面 2026-12-20 v3";
+  $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
   var amount = parseFloat($("amount").value) || 0;
-  var out = recommend($("q").value, {level: state.level, pay: $("pay").value,
+  var out = recommend($("q").value, {level: state.level, pay: state.pay,
     amount: amount, period: period});
   var box = $("results"), top = $("top");
   state.topPlan = null; top.style.display="none";
@@ -419,9 +438,12 @@ function run(){
   if (best) {
     state.topPlan = best.plan;
     top.style.display="block";
+    var payLine = state.pay==="unknown"
+      ? '<div class="payline" style="color:var(--warn)">▲ 先選上面付款方式，選錯只有 0.3%</div>'
+      : '<div class="payline">用「'+esc(CUBE_META.payLabels[state.pay])+'」付款</div>';
     top.innerHTML = '<div class="plan">切「'+esc(best.plan)+'」</div>' +
       '<div class="rate">'+esc(best.name)+' · 回饋 '+best.rate+'%' +
-      (best.points!==null ? ' · 約 '+best.points+' 點' : '') + '</div>' +
+      (best.points!==null ? ' · 約 '+best.points+' 點' : '') + '</div>' + payLine +
       '<div class="hint">每天限切換一次，切換後追溯當日 00:00 起的消費；先想今天最大筆是不是這筆。</div>';
   }
   box.innerHTML = '<p class="section">全部結果（'+out.results.length+'）· 依回饋率排序</p>' +
@@ -436,11 +458,11 @@ function run(){
       '<div class="rate">'+r.rate+'%</div></div>' +
       '<div class="meta">'+tag+esc(r.category)+
       (r.points!==null && r.plan ? ' · 約 '+r.points+' 點' : '') + '</div>' +
-      (payText ? '<div class="meta">'+esc(payText)+'</div>' : '') +
+      (payText ? '<div class="payline">'+esc(payText)+'</div>' : '') +
       (r.note ? '<div class="meta">'+esc(r.note)+'</div>' : '') + '</div>';
   }).join("");
 }
-["q","pay","amount","period","switched"].forEach(function(id){
+["q","amount","period","switched"].forEach(function(id){
   $(id).addEventListener("input", run); $(id).addEventListener("change", run);
 });
 $("copyBtn").onclick = function(){
@@ -457,7 +479,7 @@ $("foot").innerHTML = "非官方工具，資料依國泰世華 CUBE 權益方案
   "搜尋在本機完成，不上傳店名。";
 var params = new URLSearchParams(location.search);
 if (params.get("q")) $("q").value = params.get("q");
-paintLevel(); run();
+paintLevel(); paintPay(); run();
 </script>
 </body>
 </html>
