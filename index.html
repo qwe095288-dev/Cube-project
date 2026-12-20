@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CUBE 方案查詢 v1</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#6b7280;--line:#e5e7eb;
+--accent:#0a7d5c;--accent-bg:#e6f4ef;--warn:#b45309;--warn-bg:#fef3c7;--bad:#b91c1c;--bad-bg:#fee2e2}
+@media(prefers-color-scheme:dark){:root{--bg:#111418;--card:#1c2026;--text:#f3f4f6;--muted:#9ca3af;
+--line:#2d333b;--accent:#34d399;--accent-bg:#12332a;--warn:#fbbf24;--warn-bg:#3a2f10;--bad:#f87171;--bad-bg:#3a1717}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;padding:16px 14px 40px}
+.wrap{max-width:560px;margin:0 auto}h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.banner{border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px;display:none}
+.banner.warn{display:block;background:var(--warn-bg);color:var(--warn)}
+.banner.bad{display:block;background:var(--bad-bg);color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+label{font-size:13px;color:var(--muted);display:block;margin:10px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],input[type=number],select{width:100%;font-size:17px;padding:12px;border-radius:12px;
+border:1px solid var(--line);background:var(--bg);color:var(--text)}
+#q{font-size:20px;padding:14px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px 0;font-size:15px;border-radius:10px;
+border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+.seg button.on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+background:var(--card);color:var(--text);font-size:14px}
+.check{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:12px;color:var(--text)}
+.check input{width:20px;height:20px}
+#top{display:none;background:var(--accent-bg);border:1px solid var(--accent);
+border-radius:16px;padding:16px;margin-bottom:12px;text-align:center}
+#top .plan{font-size:34px;font-weight:800;color:var(--accent)}
+#top .rate{font-size:17px;margin-top:2px}
+#top .hint{font-size:13px;color:var(--muted);margin-top:6px}
+.result{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.result.invalid{opacity:.55}
+.result .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.result .name{font-size:17px;font-weight:700}
+.result .rate{font-size:20px;font-weight:800;color:var(--accent);white-space:nowrap}
+.result.invalid .rate{color:var(--bad)}
+.meta{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--accent-bg);
+color:var(--accent);font-size:12px;font-weight:700;margin-right:6px}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:15px;line-height:1.6}
+.actions{display:flex;gap:10px;margin-top:4px}
+.actions a,.actions button{flex:1;text-align:center;padding:14px 0;border-radius:14px;
+font-size:16px;font-weight:700;text-decoration:none;border:1px solid var(--line);
+background:var(--card);color:var(--text)}
+.actions a.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>CUBE 方案查詢</h1>
+<div class="sub" id="sub"></div>
+<div class="banner" id="banner"></div>
+
+<div class="card">
+<label>店家名稱或消費類型</label>
+<input type="text" id="q" placeholder="例：711、全聯、酷澎、餐廳、海外實體" autocomplete="off">
+<div class="chips" id="chips"></div>
+<label>你的權益等級 Level</label>
+<div class="seg" id="levelSeg">
+<button data-v="1">Level 1 · 2%</button><button data-v="2">Level 2 · 3%</button><button data-v="3">Level 3 · 3.3%</button>
+</div>
+<div class="row">
+<div><label>付款方式</label><select id="pay">
+<option value="unknown">還沒決定</option>
+<option value="direct">實體卡／Apple Pay</option>
+<option value="quanpay">全支付綁 CUBE 卡</option>
+<option value="pxpay">PX Pay 綁 CUBE 卡</option>
+<option value="open">OPEN 錢包</option>
+<option value="famipay">My FamiPay</option>
+<option value="taishanpay">台塑石油 Pay</option>
+<option value="third">LINE Pay／街口等</option>
+</select></div>
+<div><label>金額（選填，算點數）</label><input type="number" id="amount" inputmode="numeric" placeholder="NT$"></div>
+</div>
+<div class="row">
+<div><label>權益期間</label><select id="period">
+<option value="auto">自動（依今天日期）</option>
+<option value="2026">2026 全年</option>
+<option value="2027H1">2027 上半年</option>
+</select></div>
+<div><label>&nbsp;</label><label class="check" style="margin:0;padding:10px 0">
+<input type="checkbox" id="switched">今天已切換過方案</label></div>
+</div>
+</div>
+
+<div id="top"></div>
+<div id="results"></div>
+
+<div class="actions">
+<button id="copyBtn">複製方案名稱</button>
+<a class="primary" href="https://apps.apple.com/ca/app/%E5%9C%8B%E6%B3%B0%E4%B8%96%E8%8F%AF%E7%B6%B2%E8%B7%AF%E9%8A%80%E8%A1%8Ccube/id373500505">開啟 CUBE App 切換</a>
+</div>
+
+<footer id="foot"></footer>
+</div>
+<script>
+// CUBE 方案查詢 v1 資料層 + 搜尋引擎
+// 資料期間：2026 全年 + 2027 上半年（2027/1/1~6/30），依國泰官方權益頁與公開整理，2026-12-20 查核。
+// 更新方式：只改這份檔案的 ENTRIES，介面與捷徑不用重做。
+const CUBE_META = {
+  version: "v1.0",
+  updated: "2026-12-20",
+  periods: {
+    "2026":   { label: "2026 全年",     from: "2026-01-01", to: "2026-12-31" },
+    "2027H1": { label: "2027 上半年",   from: "2027-01-01", to: "2027-06-30" }
+  },
+  levelRates: { "玩數位": [2, 3, 3.3], "樂饗購": [2, 3, 3.3], "趣旅行": [2, 3, 3.3],
+                "集精選": [2, 2, 2], "台塑家": [2, 2, 2], "全支付": [2, 2, 2] },
+  payLabels: { direct: "實體卡／Apple Pay 等國際 Pay", quanpay: "全支付綁 CUBE 卡",
+               pxpay: "PX Pay 綁 CUBE 卡", open: "OPEN 錢包", famipay: "My FamiPay",
+               taishanpay: "台塑石油 Pay", third: "LINE Pay／街口等第三方支付" }
+};
+
+// pay: 允許的付款方式；periods 省略 = 兩期都有
+const ENTRIES = [];
+function add(plan, category, names, opts) {
+  opts = opts || {};
+  names.forEach(function (n) {
+    const parts = n.split("|");
+    ENTRIES.push({ plan: plan, category: category, name: parts[0],
+      aliases: parts.slice(1), note: opts.note || "",
+      pay: opts.pay || ["direct"], periods: opts.periods || ["2026", "2027H1"] });
+  });
+}
+function exclude(names, note) {
+  names.forEach(function (n) {
+    const parts = n.split("|");
+    ENTRIES.push({ plan: null, category: "不適用指定回饋", name: parts[0],
+      aliases: parts.slice(1), note: note, pay: [], periods: ["2026", "2027H1"] });
+  });
+}
+
+function excludeP(names, note, periods) {
+  names.forEach(function (n) {
+    const parts = n.split("|");
+    ENTRIES.push({ plan: null, category: "本期已移除", name: parts[0],
+      aliases: parts.slice(1), note: note, pay: [], periods: periods });
+  });
+}
+// ---------- 玩數位 ----------
+add("玩數位", "AI 工具", ["ChatGPT", "Claude", "Canva", "Cursor", "Duolingo|多鄰國",
+  "Gamma", "Gemini", "Notion", "Perplexity", "Speak"]);
+add("玩數位", "數位／串流平台", ["Apple 媒體服務|App Store|Apple Music|iCloud|蘋果訂閱",
+  "Google Play", "Disney+|迪士尼+", "Netflix|網飛", "Spotify", "YouTube Premium|YT Premium",
+  "Max|HBO Max"], { note: "Apple 媒體服務不含 Apple Store 購機" });
+add("玩數位", "網購平台", ["蝦皮購物|蝦皮|Shopee", "momo 購物網|momo|MOMO",
+  "PChome 24h 購物|PChome|pchome", "小樹購"],
+  { note: "PChome、小樹購不含儲值與電子票券" });
+add("玩數位", "國際電商", ["Coupang 酷澎|酷澎|Coupang"]);
+add("玩數位", "國際電商", ["淘寶|天貓|Taobao"], { periods: ["2026"],
+  note: "2027 上半年起玩數位移除淘寶／天貓" });
+
+// ---------- 樂饗購 ----------
+add("樂饗購", "國內指定百貨", ["遠東 SOGO 百貨|SOGO|太平洋崇光", "遠東 Garden City|Garden City",
+  "新光三越|三越", "遠東百貨|遠百", "台北 101|101", "BELLAVITA|寶麗廣場", "微風廣場|微風",
+  "統一時代台北店|統一時代", "誠品生活|誠品", "ATT 4 FUN|ATT", "京站", "美麗華",
+  "NOKE 忠泰樂生活|忠泰", "大葉高島屋|高島屋", "LaLaport|三井 LaLaport",
+  "宏匯廣場|宏匯", "台茂購物中心|台茂", "大江國際購物中心|大江",
+  "Big City 遠東巨城|巨城", "中友百貨|中友", "廣三 SOGO|廣三", "南紡購物中心|南紡",
+  "耐斯廣場|耐斯", "夢時代", "漢神百貨|漢神", "漢神巨蛋", "新月廣場",
+  "CITYLINK", "秀泰生活|秀泰", "環球購物中心|環球", "太平洋百貨",
+  "華泰名品城|華泰", "SKM Park|草衙", "MITSUI OUTLET PARK|三井 OUTLET|林口三井|台中港三井|台南三井"],
+  { note: "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA" });
+add("樂饗購", "國內外送平台", ["Uber Eats|UberEats|優食", "foodpanda|熊貓外送"],
+  { note: "Uber Eats 不含 Uber One 會員費" });
+add("樂饗購", "國內餐飲", ["國內餐廳|餐廳|吃飯|餐飲|小吃|手搖飲|早餐店",
+  "麥當勞|McDonald's", "50嵐", "八方雲集", "拉亞漢堡", "麻古茶坊", "SUBWAY"],
+  { note: "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業" });
+add("樂饗購", "國內藥妝", ["康是美", "屈臣氏|Watsons"]);
+
+// ---------- 趣旅行 ----------
+add("趣旅行", "指定海外消費", ["海外實體消費|海外實體|國外刷卡|出國刷卡|日本刷卡|韓國刷卡"],
+  { note: "含國外餐飲、飯店到店付款；線上跨境交易不算海外實體" });
+add("趣旅行", "日本指定遊樂園", ["東京迪士尼樂園|東京迪士尼", "東京華納兄弟哈利波特影城|哈利波特影城",
+  "大阪環球影城|USJ|環球影城"]);
+add("趣旅行", "國內外交通", ["SUICA|西瓜卡", "PASMO", "ICOCA", "Uber|優步", "Grab",
+  "台灣高鐵|高鐵|THSR", "yoxi", "台灣大車隊|55688"]);
+add("趣旅行", "國內外交通", ["iRent", "和運租車|和運", "格上租車|格上"],
+  { periods: ["2026"], note: "2027 上半年起趣旅行移除租車通路" });
+add("趣旅行", "指定航空公司", ["中華航空|華航", "長榮航空|長榮", "星宇航空|星宇",
+  "台灣虎航|虎航", "國泰航空", "樂桃航空|樂桃", "阿聯酋航空|阿聯酋", "酷航",
+  "捷星航空|捷星", "日本航空|日航|JAL", "ANA 全日空|ANA", "亞洲航空|亞航",
+  "聯合航空", "新加坡航空|新航", "越捷航空|越捷", "大韓航空", "達美航空",
+  "土耳其航空", "卡達航空", "法國航空"],
+  { note: "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算" });
+add("趣旅行", "指定飯店住宿", ["國內飯店住宿|飯店住宿|國內住宿"],
+  { periods: ["2026"], note: "2027 起國內飯店只限指定 10 大集團" });
+add("趣旅行", "指定國內飯店", ["國泰飯店觀光事業|國泰飯店", "台灣萬豪國際集團|萬豪",
+  "晶華國際酒店集團|晶華", "台灣洲際酒店集團|洲際", "寒舍集團|寒舍",
+  "雲朗觀光|雲朗", "煙波國際觀光集團|煙波", "台灣長榮酒店|長榮酒店",
+  "老爺酒店集團|老爺", "虹夕諾雅谷關|虹夕諾雅"],
+  { periods: ["2027H1"], note: "限飯店臨櫃或官網訂房" });
+add("趣旅行", "指定海外飯店", ["星野集團|星野", "全球迪士尼飯店|迪士尼飯店", "東橫 INN|東橫inn"]);
+add("趣旅行", "旅遊／訂房平台", ["KKday", "Klook|客路", "Agoda", "Trip.com",
+  "ezTravel 易遊網|易遊網|ezTravel"],
+  { note: "到店付款以實際扣款日方案認定；海外平台有授權時間差，建議前後幾天維持趣旅行" });
+add("趣旅行", "旅遊／訂房平台", ["Booking.com|Booking", "Airbnb"],
+  { periods: ["2026"], note: "2027 上半年起趣旅行移除 Booking.com／Airbnb；到店付款改以海外實體認定" });
+add("趣旅行", "指定旅行社", ["雄獅旅遊|雄獅", "可樂旅遊|可樂", "東南旅遊|東南",
+  "五福旅遊|五福", "山富旅遊|山富", "鳳凰旅行社|鳳凰", "Ezfly 易飛網|易飛網|Ezfly",
+  "永利旅行社|永利", "三賀旅行社|三賀"], { note: "限直營" });
+add("趣旅行", "指定旅行社", ["燦星旅遊|燦星", "長汎假期|長汎", "理想旅遊"],
+  { periods: ["2026"], note: "2027 上半年起移除" });
+
+// ---------- 集精選 ----------
+add("集精選", "充電站與停車費", ["U-POWER", "EVOASIS", "EVALUE", "iCharging",
+  "車麻吉", "uTagGo"], { note: "車麻吉不含加油、充電；uTagGo 不含月租停車" });
+add("集精選", "充電站", ["TAIL"], { periods: ["2026"], note: "2027 上半年起移除 TAIL" });
+add("集精選", "量販超市", ["LOPIA 台灣|LOPIA|樂比亞"]);
+add("集精選", "量販超市", ["家樂福|萬家福|樂家康"], { periods: ["2026"],
+  note: "2027 上半年起集精選移除家樂福（萬家福、樂家康）" });
+add("集精選", "量販超市", ["全聯福利中心|全聯"], { periods: ["2026"],
+  pay: ["direct", "pxpay"], note: "限實體門市，不含大全聯；2027 起改切全支付" });
+add("集精選", "指定加油", ["台灣中油直營站|中油|加油站|加油"], { note: "限中油直營站，加盟站不算" });
+add("集精選", "指定超商", ["7-ELEVEN|7-11|711|統一超商|超商"],
+  { periods: ["2026"], pay: ["direct", "open"],
+    note: "限實體門市；2027 起 7-ELEVEN 改切台塑家" });
+add("集精選", "指定超商", ["全家便利商店|全家|FamilyMart|超商"],
+  { pay: ["direct", "famipay"], note: "限實體門市" });
+add("集精選", "生活家居", ["IKEA 宜家家居|IKEA|宜家"], { periods: ["2026"],
+  note: "2027 上半年起集精選移除 IKEA" });
+
+// ---------- 台塑家 ----------
+add("台塑家", "指定加油站", ["台塑石油|台塑加油站|加油站|加油", "台亞石油|台亞",
+  "福懋加油站|福懋", "統一速邁樂|速邁樂"],
+  { pay: ["direct", "taishanpay"], note: "限指定台塑加油站（速邁樂限本島），排除電子支付掃碼與儲值" });
+add("台塑家", "健康生活", ["台塑生醫", "長庚生技", "台塑蔬菜", "台塑購物網"],
+  { note: "台塑生醫、長庚生技、台塑蔬菜限實體門市" });
+add("台塑家", "指定超商", ["7-ELEVEN|7-11|711|統一超商|超商"],
+  { pay: ["direct", "open"], note: "限實體門市" });
+add("台塑家", "指定超商", ["全家便利商店|全家|FamilyMart|超商"],
+  { pay: ["direct", "famipay"], note: "限實體門市" });
+add("台塑家", "指定超商", ["萊爾富|Hi-Life|超商"], { note: "限實體門市；集精選不含萊爾富" });
+
+// ---------- 全支付 ----------
+add("全支付", "量販超市", ["全聯福利中心|全聯"], { pay: ["quanpay"],
+  note: "須以全支付綁 CUBE 卡；含全電商、小時達、分批取" });
+add("全支付", "量販超市", ["全聯福利中心|全聯"], { periods: ["2027H1"], pay: ["pxpay"],
+  note: "2027 起全聯用 PX Pay 綁 CUBE 卡也算全支付方案 2%" });
+add("全支付", "量販超市", ["大全聯"], { pay: ["quanpay"], note: "大全聯限全支付綁卡" });
+add("全支付", "全支付國內通路", ["全支付合作通路|全支付通路|全支付"],
+  { pay: ["quanpay"], note: "排除繳稅、繳費、儲值、乘車碼、菸酒、代收代售、禮券等" });
+
+// ---------- 明確排除 ----------
+exclude(["UNIQLO|優衣庫", "GU", "ZARA", "H&M", "Gap", "無印良品|MUJI", "lululemon"],
+  "百貨店中櫃不算樂饗購指定百貨，簽單特店名是品牌本身；獨立門市也不在指定名單");
+exclude(["Apple Store|蘋果直營店"], "Apple Store 不在玩數位／樂饗購指定通路，一般消費 0.3%");
+exclude(["OK 超商|OKmart"], "OK 超商不在集精選／台塑家指定超商名單");
+excludeP(["淘寶|天貓|Taobao"], "2027 上半年起玩數位移除淘寶／天貓，只剩一般消費 0.3%", ["2027H1"]);
+excludeP(["Booking.com|Booking", "Airbnb"], "2027 上半年起趣旅行移除；到店付款可改以海外實體認定", ["2027H1"]);
+excludeP(["IKEA 宜家家居|IKEA|宜家", "家樂福|萬家福|樂家康"],
+  "2027 上半年起集精選移除，只剩一般消費 0.3%", ["2027H1"]);
+excludeP(["iRent", "和運租車|和運", "格上租車|格上", "燦星旅遊|燦星", "長汎假期|長汎", "理想旅遊"],
+  "2027 上半年起趣旅行移除此通路", ["2027H1"]);
+
+// ---------- 搜尋引擎 ----------
+function norm(s) {
+  return String(s || "").toLowerCase().replace(/[\s\-_．.・／/()（）]/g, "");
+}
+function periodForDate(d) {
+  const iso = d.toISOString().slice(0, 10);
+  for (const k in CUBE_META.periods) {
+    const p = CUBE_META.periods[k];
+    if (iso >= p.from && iso <= p.to) return k;
+  }
+  return null; // 資料過期或尚未生效
+}
+function rateFor(plan, level) {
+  if (!plan) return 0.3;
+  return CUBE_META.levelRates[plan][level - 1];
+}
+// opts: {level:1|2|3, pay:'unknown'|code, amount:number, period:'2026'|'2027H1'}
+function recommend(query, opts) {
+  opts = opts || {};
+  const level = opts.level || 1;
+  const period = opts.period || periodForDate(new Date()) || "2027H1";
+  const q = norm(query);
+  if (!q) return { period: period, results: [] };
+  const seen = {};
+  const results = [];
+  ENTRIES.forEach(function (e) {
+    if (e.periods.indexOf(period) < 0) return;
+    const keys = [e.name].concat(e.aliases).map(norm);
+    let score = 0;
+    keys.forEach(function (k) {
+      if (!k) return;
+      if (k === q) score = Math.max(score, 100);
+      else if (k.indexOf(q) === 0) score = Math.max(score, 80);
+      else if (k.indexOf(q) >= 0) score = Math.max(score, 60);
+      else if (q.indexOf(k) >= 0 && k.length >= 2) score = Math.max(score, 50);
+    });
+    if (!score) return;
+    const dedupe = e.name + "|" + e.plan;
+    if (seen[dedupe]) { // 同店同方案合併付款方式（如 2027 全聯全支付＋PX Pay）
+      const prev = seen[dedupe];
+      e.pay.forEach(function (p) { if (prev.pay.indexOf(p) < 0) prev.pay.push(p); });
+      prev.payOk = !prev.plan ? false
+        : (opts.pay && opts.pay !== "unknown" ? prev.pay.indexOf(opts.pay) >= 0 : true);
+      if (e.note && prev.note.indexOf(e.note) < 0) prev.note = prev.note ? prev.note + "；" + e.note : e.note;
+      return;
+    }
+    const payOk = !e.plan ? false
+      : (opts.pay && opts.pay !== "unknown" ? e.pay.indexOf(opts.pay) >= 0 : true);
+    const rate = rateFor(e.plan, level);
+    const item = { name: e.name, plan: e.plan, category: e.category, note: e.note,
+      pay: e.pay.slice(), payOk: payOk, rate: rate, score: score,
+      points: opts.amount ? Math.round(opts.amount * rate / 100) : null };
+    seen[dedupe] = item;
+    results.push(item);
+  });
+  results.sort(function (a, b) {
+    const ea = a.score >= 100, eb = b.score >= 100;
+    if (ea !== eb) return ea ? -1 : 1;
+    if (a.payOk !== b.payOk) return a.payOk ? -1 : 1;
+    if (b.rate !== a.rate) return b.rate - a.rate;
+    return b.score - a.score;
+  });
+  return { period: period, results: results.slice(0, 8) };
+}
+if (typeof module !== "undefined") module.exports = { CUBE_META, ENTRIES, recommend, periodForDate };
+
+</script>
+<script>
+var $ = function(id){return document.getElementById(id)};
+var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPlan: null };
+["711","全聯","大全聯","酷澎","蝦皮","餐廳","百貨","海外實體","Agoda","中油","台塑加油","萊爾富","Netflix","高鐵"].forEach(function(c){
+  var b=document.createElement("button"); b.textContent=c;
+  b.onclick=function(){$("q").value=c; run();}; $("chips").appendChild(b);
+});
+function paintLevel(){
+  document.querySelectorAll("#levelSeg button").forEach(function(b){
+    b.className = parseInt(b.dataset.v,10)===state.level ? "on" : "";
+  });
+}
+document.querySelectorAll("#levelSeg button").forEach(function(b){
+  b.onclick=function(){ state.level=parseInt(b.dataset.v,10);
+    localStorage.setItem("cubeLevel", state.level); paintLevel(); run(); };
+});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function run(){
+  var todayPeriod = periodForDate(new Date());
+  var sel = $("period").value;
+  var period = sel==="auto" ? (todayPeriod || "2027H1") : sel;
+  var banner = $("banner"); banner.className="banner"; banner.textContent="";
+  if (!todayPeriod && sel==="auto") {
+    banner.className="banner bad";
+    banner.textContent="⚠️ 資料已過期（目前只到 2027/6/30），以下結果僅供參考，請先更新權益資料再刷卡。";
+  } else if (todayPeriod==="2026") {
+    banner.className="banner warn";
+    banner.textContent="提醒：2026 權益到 12/31，2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb。本頁會自動切換到 2027 上半年資料。";
+  }
+  if ($("switched").checked) {
+    banner.className="banner bad";
+    banner.textContent="⚠️ 你今天已切換過方案，每天只能切換一次，今天無法再改。以下推薦只能等明天，或確認目前方案是否已符合。";
+  }
+  $("sub").textContent = "資料期間：" + CUBE_META.periods[period].label +
+    "（" + CUBE_META.periods[period].from + " ~ " + CUBE_META.periods[period].to + "）· 資料版本 " + CUBE_META.version;
+  var amount = parseFloat($("amount").value) || 0;
+  var out = recommend($("q").value, {level: state.level, pay: $("pay").value,
+    amount: amount, period: period});
+  var box = $("results"), top = $("top");
+  state.topPlan = null; top.style.display="none";
+  if (!$("q").value.trim()) { box.innerHTML=""; return; }
+  if (!out.results.length) {
+    box.innerHTML = '<div class="empty">查不到這家店。<br>可能不在指定通路（一般消費 0.3%），<br>或試試消費類型：餐廳、百貨、海外實體、超商、加油。</div>';
+    return;
+  }
+  var best = out.results.filter(function(r){return r.plan && r.payOk})[0];
+  if (best) {
+    state.topPlan = best.plan;
+    top.style.display="block";
+    top.innerHTML = '<div class="plan">切「'+esc(best.plan)+'」</div>' +
+      '<div class="rate">'+esc(best.name)+' · 回饋 '+best.rate+'%' +
+      (best.points!==null ? ' · 約 '+best.points+' 點' : '') + '</div>' +
+      '<div class="hint">每天限切換一次，切換後追溯當日 00:00 起的消費；先想今天最大筆是不是這筆。</div>';
+  }
+  box.innerHTML = out.results.map(function(r){
+    var payText = r.plan ? "付款：" + r.pay.map(function(p){return CUBE_META.payLabels[p]}).join("／") : "";
+    var invalid = !r.plan || !r.payOk;
+    var tag = !r.plan ? '<span class="tag bad">不適用</span>'
+      : (!r.payOk ? '<span class="tag bad">付款方式不符</span>'
+      : '<span class="tag">'+esc(r.plan)+'</span>');
+    return '<div class="result'+(invalid?' invalid':'')+'">' +
+      '<div class="head"><div class="name">'+esc(r.name)+'</div>' +
+      '<div class="rate">'+r.rate+'%</div></div>' +
+      '<div class="meta">'+tag+esc(r.category)+
+      (r.points!==null && r.plan ? ' · 約 '+r.points+' 點' : '') + '</div>' +
+      (payText ? '<div class="meta">'+esc(payText)+'</div>' : '') +
+      (r.note ? '<div class="meta">'+esc(r.note)+'</div>' : '') + '</div>';
+  }).join("");
+}
+["q","pay","amount","period","switched"].forEach(function(id){
+  $(id).addEventListener("input", run); $(id).addEventListener("change", run);
+});
+$("copyBtn").onclick = function(){
+  if (!state.topPlan) { this.textContent="先搜尋店家"; return; }
+  var btn=this;
+  navigator.clipboard.writeText(state.topPlan).then(function(){
+    btn.textContent="已複製「"+state.topPlan+"」";
+    setTimeout(function(){btn.textContent="複製方案名稱"},1500);
+  });
+};
+$("foot").innerHTML = "非官方工具，資料依國泰世華 CUBE 權益方案頁與公開整理（"+CUBE_META.updated+" 查核），" +
+  "實際回饋以 CUBE App 顯示與簽單特店名稱／MCC 認定為準。分期付款僅一般消費 0.3%；" +
+  "指定消費限直接刷卡或 Apple Pay 等國際 Pay（全支付、PX Pay、OPEN 錢包、My FamiPay 僅限資料中標示的通路）。" +
+  "搜尋在本機完成，不上傳店名。";
+var params = new URLSearchParams(location.search);
+if (params.get("q")) $("q").value = params.get("q");
+paintLevel(); run();
+</script>
+</body>
+</html>

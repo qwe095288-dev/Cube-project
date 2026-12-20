@@ -1,0 +1,2877 @@
+{
+  "meta": {
+    "version": "v1.0",
+    "updated": "2026-12-20",
+    "periods": {
+      "2026": {
+        "label": "2026 全年",
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "2027H1": {
+        "label": "2027 上半年",
+        "from": "2027-01-01",
+        "to": "2027-06-30"
+      }
+    },
+    "levelRates": {
+      "玩數位": [
+        2,
+        3,
+        3.3
+      ],
+      "樂饗購": [
+        2,
+        3,
+        3.3
+      ],
+      "趣旅行": [
+        2,
+        3,
+        3.3
+      ],
+      "集精選": [
+        2,
+        2,
+        2
+      ],
+      "台塑家": [
+        2,
+        2,
+        2
+      ],
+      "全支付": [
+        2,
+        2,
+        2
+      ]
+    },
+    "payLabels": {
+      "direct": "實體卡／Apple Pay 等國際 Pay",
+      "quanpay": "全支付綁 CUBE 卡",
+      "pxpay": "PX Pay 綁 CUBE 卡",
+      "open": "OPEN 錢包",
+      "famipay": "My FamiPay",
+      "taishanpay": "台塑石油 Pay",
+      "third": "LINE Pay／街口等第三方支付"
+    }
+  },
+  "entries": [
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "ChatGPT",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "Claude",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "Canva",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "Cursor",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "Duolingo",
+      "aliases": [
+        "多鄰國"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "Gamma",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "Gemini",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "Notion",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "Perplexity",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "AI 工具",
+      "name": "Speak",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "數位／串流平台",
+      "name": "Apple 媒體服務",
+      "aliases": [
+        "App Store",
+        "Apple Music",
+        "iCloud",
+        "蘋果訂閱"
+      ],
+      "note": "Apple 媒體服務不含 Apple Store 購機",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "數位／串流平台",
+      "name": "Google Play",
+      "aliases": [],
+      "note": "Apple 媒體服務不含 Apple Store 購機",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "數位／串流平台",
+      "name": "Disney+",
+      "aliases": [
+        "迪士尼+"
+      ],
+      "note": "Apple 媒體服務不含 Apple Store 購機",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "數位／串流平台",
+      "name": "Netflix",
+      "aliases": [
+        "網飛"
+      ],
+      "note": "Apple 媒體服務不含 Apple Store 購機",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "數位／串流平台",
+      "name": "Spotify",
+      "aliases": [],
+      "note": "Apple 媒體服務不含 Apple Store 購機",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "數位／串流平台",
+      "name": "YouTube Premium",
+      "aliases": [
+        "YT Premium"
+      ],
+      "note": "Apple 媒體服務不含 Apple Store 購機",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "數位／串流平台",
+      "name": "Max",
+      "aliases": [
+        "HBO Max"
+      ],
+      "note": "Apple 媒體服務不含 Apple Store 購機",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "網購平台",
+      "name": "蝦皮購物",
+      "aliases": [
+        "蝦皮",
+        "Shopee"
+      ],
+      "note": "PChome、小樹購不含儲值與電子票券",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "網購平台",
+      "name": "momo 購物網",
+      "aliases": [
+        "momo",
+        "MOMO"
+      ],
+      "note": "PChome、小樹購不含儲值與電子票券",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "網購平台",
+      "name": "PChome 24h 購物",
+      "aliases": [
+        "PChome",
+        "pchome"
+      ],
+      "note": "PChome、小樹購不含儲值與電子票券",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "網購平台",
+      "name": "小樹購",
+      "aliases": [],
+      "note": "PChome、小樹購不含儲值與電子票券",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "國際電商",
+      "name": "Coupang 酷澎",
+      "aliases": [
+        "酷澎",
+        "Coupang"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "玩數位",
+      "category": "國際電商",
+      "name": "淘寶",
+      "aliases": [
+        "天貓",
+        "Taobao"
+      ],
+      "note": "2027 上半年起玩數位移除淘寶／天貓",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "遠東 SOGO 百貨",
+      "aliases": [
+        "SOGO",
+        "太平洋崇光"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "遠東 Garden City",
+      "aliases": [
+        "Garden City"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "新光三越",
+      "aliases": [
+        "三越"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "遠東百貨",
+      "aliases": [
+        "遠百"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "台北 101",
+      "aliases": [
+        "101"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "BELLAVITA",
+      "aliases": [
+        "寶麗廣場"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "微風廣場",
+      "aliases": [
+        "微風"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "統一時代台北店",
+      "aliases": [
+        "統一時代"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "誠品生活",
+      "aliases": [
+        "誠品"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "ATT 4 FUN",
+      "aliases": [
+        "ATT"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "京站",
+      "aliases": [],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "美麗華",
+      "aliases": [],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "NOKE 忠泰樂生活",
+      "aliases": [
+        "忠泰"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "大葉高島屋",
+      "aliases": [
+        "高島屋"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "LaLaport",
+      "aliases": [
+        "三井 LaLaport"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "宏匯廣場",
+      "aliases": [
+        "宏匯"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "台茂購物中心",
+      "aliases": [
+        "台茂"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "大江國際購物中心",
+      "aliases": [
+        "大江"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "Big City 遠東巨城",
+      "aliases": [
+        "巨城"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "中友百貨",
+      "aliases": [
+        "中友"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "廣三 SOGO",
+      "aliases": [
+        "廣三"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "南紡購物中心",
+      "aliases": [
+        "南紡"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "耐斯廣場",
+      "aliases": [
+        "耐斯"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "夢時代",
+      "aliases": [],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "漢神百貨",
+      "aliases": [
+        "漢神"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "漢神巨蛋",
+      "aliases": [],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "新月廣場",
+      "aliases": [],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "CITYLINK",
+      "aliases": [],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "秀泰生活",
+      "aliases": [
+        "秀泰"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "環球購物中心",
+      "aliases": [
+        "環球"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "太平洋百貨",
+      "aliases": [],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "華泰名品城",
+      "aliases": [
+        "華泰"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "SKM Park",
+      "aliases": [
+        "草衙"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內指定百貨",
+      "name": "MITSUI OUTLET PARK",
+      "aliases": [
+        "三井 OUTLET",
+        "林口三井",
+        "台中港三井",
+        "台南三井"
+      ],
+      "note": "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內外送平台",
+      "name": "Uber Eats",
+      "aliases": [
+        "UberEats",
+        "優食"
+      ],
+      "note": "Uber Eats 不含 Uber One 會員費",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內外送平台",
+      "name": "foodpanda",
+      "aliases": [
+        "熊貓外送"
+      ],
+      "note": "Uber Eats 不含 Uber One 會員費",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內餐飲",
+      "name": "國內餐廳",
+      "aliases": [
+        "餐廳",
+        "吃飯",
+        "餐飲",
+        "小吃",
+        "手搖飲",
+        "早餐店"
+      ],
+      "note": "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內餐飲",
+      "name": "麥當勞",
+      "aliases": [
+        "McDonald's"
+      ],
+      "note": "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內餐飲",
+      "name": "50嵐",
+      "aliases": [],
+      "note": "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內餐飲",
+      "name": "八方雲集",
+      "aliases": [],
+      "note": "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內餐飲",
+      "name": "拉亞漢堡",
+      "aliases": [],
+      "note": "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內餐飲",
+      "name": "麻古茶坊",
+      "aliases": [],
+      "note": "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內餐飲",
+      "name": "SUBWAY",
+      "aliases": [],
+      "note": "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內藥妝",
+      "name": "康是美",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "樂饗購",
+      "category": "國內藥妝",
+      "name": "屈臣氏",
+      "aliases": [
+        "Watsons"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定海外消費",
+      "name": "海外實體消費",
+      "aliases": [
+        "海外實體",
+        "國外刷卡",
+        "出國刷卡",
+        "日本刷卡",
+        "韓國刷卡"
+      ],
+      "note": "含國外餐飲、飯店到店付款；線上跨境交易不算海外實體",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "日本指定遊樂園",
+      "name": "東京迪士尼樂園",
+      "aliases": [
+        "東京迪士尼"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "日本指定遊樂園",
+      "name": "東京華納兄弟哈利波特影城",
+      "aliases": [
+        "哈利波特影城"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "日本指定遊樂園",
+      "name": "大阪環球影城",
+      "aliases": [
+        "USJ",
+        "環球影城"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "SUICA",
+      "aliases": [
+        "西瓜卡"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "PASMO",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "ICOCA",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "Uber",
+      "aliases": [
+        "優步"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "Grab",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "台灣高鐵",
+      "aliases": [
+        "高鐵",
+        "THSR"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "yoxi",
+      "aliases": [],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "台灣大車隊",
+      "aliases": [
+        "55688"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "iRent",
+      "aliases": [],
+      "note": "2027 上半年起趣旅行移除租車通路",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "和運租車",
+      "aliases": [
+        "和運"
+      ],
+      "note": "2027 上半年起趣旅行移除租車通路",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "國內外交通",
+      "name": "格上租車",
+      "aliases": [
+        "格上"
+      ],
+      "note": "2027 上半年起趣旅行移除租車通路",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "中華航空",
+      "aliases": [
+        "華航"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "長榮航空",
+      "aliases": [
+        "長榮"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "星宇航空",
+      "aliases": [
+        "星宇"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "台灣虎航",
+      "aliases": [
+        "虎航"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "國泰航空",
+      "aliases": [],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "樂桃航空",
+      "aliases": [
+        "樂桃"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "阿聯酋航空",
+      "aliases": [
+        "阿聯酋"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "酷航",
+      "aliases": [],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "捷星航空",
+      "aliases": [
+        "捷星"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "日本航空",
+      "aliases": [
+        "日航",
+        "JAL"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "ANA 全日空",
+      "aliases": [
+        "ANA"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "亞洲航空",
+      "aliases": [
+        "亞航"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "聯合航空",
+      "aliases": [],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "新加坡航空",
+      "aliases": [
+        "新航"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "越捷航空",
+      "aliases": [
+        "越捷"
+      ],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "大韓航空",
+      "aliases": [],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "達美航空",
+      "aliases": [],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "土耳其航空",
+      "aliases": [],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "卡達航空",
+      "aliases": [],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定航空公司",
+      "name": "法國航空",
+      "aliases": [],
+      "note": "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定飯店住宿",
+      "name": "國內飯店住宿",
+      "aliases": [
+        "飯店住宿",
+        "國內住宿"
+      ],
+      "note": "2027 起國內飯店只限指定 10 大集團",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "國泰飯店觀光事業",
+      "aliases": [
+        "國泰飯店"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "台灣萬豪國際集團",
+      "aliases": [
+        "萬豪"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "晶華國際酒店集團",
+      "aliases": [
+        "晶華"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "台灣洲際酒店集團",
+      "aliases": [
+        "洲際"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "寒舍集團",
+      "aliases": [
+        "寒舍"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "雲朗觀光",
+      "aliases": [
+        "雲朗"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "煙波國際觀光集團",
+      "aliases": [
+        "煙波"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "台灣長榮酒店",
+      "aliases": [
+        "長榮酒店"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "老爺酒店集團",
+      "aliases": [
+        "老爺"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定國內飯店",
+      "name": "虹夕諾雅谷關",
+      "aliases": [
+        "虹夕諾雅"
+      ],
+      "note": "限飯店臨櫃或官網訂房",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定海外飯店",
+      "name": "星野集團",
+      "aliases": [
+        "星野"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定海外飯店",
+      "name": "全球迪士尼飯店",
+      "aliases": [
+        "迪士尼飯店"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定海外飯店",
+      "name": "東橫 INN",
+      "aliases": [
+        "東橫inn"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "旅遊／訂房平台",
+      "name": "KKday",
+      "aliases": [],
+      "note": "到店付款以實際扣款日方案認定；海外平台有授權時間差，建議前後幾天維持趣旅行",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "旅遊／訂房平台",
+      "name": "Klook",
+      "aliases": [
+        "客路"
+      ],
+      "note": "到店付款以實際扣款日方案認定；海外平台有授權時間差，建議前後幾天維持趣旅行",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "旅遊／訂房平台",
+      "name": "Agoda",
+      "aliases": [],
+      "note": "到店付款以實際扣款日方案認定；海外平台有授權時間差，建議前後幾天維持趣旅行",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "旅遊／訂房平台",
+      "name": "Trip.com",
+      "aliases": [],
+      "note": "到店付款以實際扣款日方案認定；海外平台有授權時間差，建議前後幾天維持趣旅行",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "旅遊／訂房平台",
+      "name": "ezTravel 易遊網",
+      "aliases": [
+        "易遊網",
+        "ezTravel"
+      ],
+      "note": "到店付款以實際扣款日方案認定；海外平台有授權時間差，建議前後幾天維持趣旅行",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "旅遊／訂房平台",
+      "name": "Booking.com",
+      "aliases": [
+        "Booking"
+      ],
+      "note": "2027 上半年起趣旅行移除 Booking.com／Airbnb；到店付款改以海外實體認定",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "旅遊／訂房平台",
+      "name": "Airbnb",
+      "aliases": [],
+      "note": "2027 上半年起趣旅行移除 Booking.com／Airbnb；到店付款改以海外實體認定",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "雄獅旅遊",
+      "aliases": [
+        "雄獅"
+      ],
+      "note": "限直營",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "可樂旅遊",
+      "aliases": [
+        "可樂"
+      ],
+      "note": "限直營",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "東南旅遊",
+      "aliases": [
+        "東南"
+      ],
+      "note": "限直營",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "五福旅遊",
+      "aliases": [
+        "五福"
+      ],
+      "note": "限直營",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "山富旅遊",
+      "aliases": [
+        "山富"
+      ],
+      "note": "限直營",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "鳳凰旅行社",
+      "aliases": [
+        "鳳凰"
+      ],
+      "note": "限直營",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "Ezfly 易飛網",
+      "aliases": [
+        "易飛網",
+        "Ezfly"
+      ],
+      "note": "限直營",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "永利旅行社",
+      "aliases": [
+        "永利"
+      ],
+      "note": "限直營",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "三賀旅行社",
+      "aliases": [
+        "三賀"
+      ],
+      "note": "限直營",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "燦星旅遊",
+      "aliases": [
+        "燦星"
+      ],
+      "note": "2027 上半年起移除",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "長汎假期",
+      "aliases": [
+        "長汎"
+      ],
+      "note": "2027 上半年起移除",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "趣旅行",
+      "category": "指定旅行社",
+      "name": "理想旅遊",
+      "aliases": [],
+      "note": "2027 上半年起移除",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "充電站與停車費",
+      "name": "U-POWER",
+      "aliases": [],
+      "note": "車麻吉不含加油、充電；uTagGo 不含月租停車",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "充電站與停車費",
+      "name": "EVOASIS",
+      "aliases": [],
+      "note": "車麻吉不含加油、充電；uTagGo 不含月租停車",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "充電站與停車費",
+      "name": "EVALUE",
+      "aliases": [],
+      "note": "車麻吉不含加油、充電；uTagGo 不含月租停車",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "充電站與停車費",
+      "name": "iCharging",
+      "aliases": [],
+      "note": "車麻吉不含加油、充電；uTagGo 不含月租停車",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "充電站與停車費",
+      "name": "車麻吉",
+      "aliases": [],
+      "note": "車麻吉不含加油、充電；uTagGo 不含月租停車",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "充電站與停車費",
+      "name": "uTagGo",
+      "aliases": [],
+      "note": "車麻吉不含加油、充電；uTagGo 不含月租停車",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "充電站",
+      "name": "TAIL",
+      "aliases": [],
+      "note": "2027 上半年起移除 TAIL",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "量販超市",
+      "name": "LOPIA 台灣",
+      "aliases": [
+        "LOPIA",
+        "樂比亞"
+      ],
+      "note": "",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "量販超市",
+      "name": "家樂福",
+      "aliases": [
+        "萬家福",
+        "樂家康"
+      ],
+      "note": "2027 上半年起集精選移除家樂福（萬家福、樂家康）",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "量販超市",
+      "name": "全聯福利中心",
+      "aliases": [
+        "全聯"
+      ],
+      "note": "限實體門市，不含大全聯；2027 起改切全支付",
+      "pay": [
+        "direct",
+        "pxpay"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "指定加油",
+      "name": "台灣中油直營站",
+      "aliases": [
+        "中油",
+        "加油站",
+        "加油"
+      ],
+      "note": "限中油直營站，加盟站不算",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "指定超商",
+      "name": "7-ELEVEN",
+      "aliases": [
+        "7-11",
+        "711",
+        "統一超商",
+        "超商"
+      ],
+      "note": "限實體門市；2027 起 7-ELEVEN 改切台塑家",
+      "pay": [
+        "direct",
+        "open"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "指定超商",
+      "name": "全家便利商店",
+      "aliases": [
+        "全家",
+        "FamilyMart",
+        "超商"
+      ],
+      "note": "限實體門市",
+      "pay": [
+        "direct",
+        "famipay"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "集精選",
+      "category": "生活家居",
+      "name": "IKEA 宜家家居",
+      "aliases": [
+        "IKEA",
+        "宜家"
+      ],
+      "note": "2027 上半年起集精選移除 IKEA",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "指定加油站",
+      "name": "台塑石油",
+      "aliases": [
+        "台塑加油站",
+        "加油站",
+        "加油"
+      ],
+      "note": "限指定台塑加油站（速邁樂限本島），排除電子支付掃碼與儲值",
+      "pay": [
+        "direct",
+        "taishanpay"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "指定加油站",
+      "name": "台亞石油",
+      "aliases": [
+        "台亞"
+      ],
+      "note": "限指定台塑加油站（速邁樂限本島），排除電子支付掃碼與儲值",
+      "pay": [
+        "direct",
+        "taishanpay"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "指定加油站",
+      "name": "福懋加油站",
+      "aliases": [
+        "福懋"
+      ],
+      "note": "限指定台塑加油站（速邁樂限本島），排除電子支付掃碼與儲值",
+      "pay": [
+        "direct",
+        "taishanpay"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "指定加油站",
+      "name": "統一速邁樂",
+      "aliases": [
+        "速邁樂"
+      ],
+      "note": "限指定台塑加油站（速邁樂限本島），排除電子支付掃碼與儲值",
+      "pay": [
+        "direct",
+        "taishanpay"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "健康生活",
+      "name": "台塑生醫",
+      "aliases": [],
+      "note": "台塑生醫、長庚生技、台塑蔬菜限實體門市",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "健康生活",
+      "name": "長庚生技",
+      "aliases": [],
+      "note": "台塑生醫、長庚生技、台塑蔬菜限實體門市",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "健康生活",
+      "name": "台塑蔬菜",
+      "aliases": [],
+      "note": "台塑生醫、長庚生技、台塑蔬菜限實體門市",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "健康生活",
+      "name": "台塑購物網",
+      "aliases": [],
+      "note": "台塑生醫、長庚生技、台塑蔬菜限實體門市",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "指定超商",
+      "name": "7-ELEVEN",
+      "aliases": [
+        "7-11",
+        "711",
+        "統一超商",
+        "超商"
+      ],
+      "note": "限實體門市",
+      "pay": [
+        "direct",
+        "open"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "指定超商",
+      "name": "全家便利商店",
+      "aliases": [
+        "全家",
+        "FamilyMart",
+        "超商"
+      ],
+      "note": "限實體門市",
+      "pay": [
+        "direct",
+        "famipay"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "台塑家",
+      "category": "指定超商",
+      "name": "萊爾富",
+      "aliases": [
+        "Hi-Life",
+        "超商"
+      ],
+      "note": "限實體門市；集精選不含萊爾富",
+      "pay": [
+        "direct"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "全支付",
+      "category": "量販超市",
+      "name": "全聯福利中心",
+      "aliases": [
+        "全聯"
+      ],
+      "note": "須以全支付綁 CUBE 卡；含全電商、小時達、分批取",
+      "pay": [
+        "quanpay"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "全支付",
+      "category": "量販超市",
+      "name": "全聯福利中心",
+      "aliases": [
+        "全聯"
+      ],
+      "note": "2027 起全聯用 PX Pay 綁 CUBE 卡也算全支付方案 2%",
+      "pay": [
+        "pxpay"
+      ],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "全支付",
+      "category": "量販超市",
+      "name": "大全聯",
+      "aliases": [],
+      "note": "大全聯限全支付綁卡",
+      "pay": [
+        "quanpay"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": "全支付",
+      "category": "全支付國內通路",
+      "name": "全支付合作通路",
+      "aliases": [
+        "全支付通路",
+        "全支付"
+      ],
+      "note": "排除繳稅、繳費、儲值、乘車碼、菸酒、代收代售、禮券等",
+      "pay": [
+        "quanpay"
+      ],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "不適用指定回饋",
+      "name": "UNIQLO",
+      "aliases": [
+        "優衣庫"
+      ],
+      "note": "百貨店中櫃不算樂饗購指定百貨，簽單特店名是品牌本身；獨立門市也不在指定名單",
+      "pay": [],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "不適用指定回饋",
+      "name": "GU",
+      "aliases": [],
+      "note": "百貨店中櫃不算樂饗購指定百貨，簽單特店名是品牌本身；獨立門市也不在指定名單",
+      "pay": [],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "不適用指定回饋",
+      "name": "ZARA",
+      "aliases": [],
+      "note": "百貨店中櫃不算樂饗購指定百貨，簽單特店名是品牌本身；獨立門市也不在指定名單",
+      "pay": [],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "不適用指定回饋",
+      "name": "H&M",
+      "aliases": [],
+      "note": "百貨店中櫃不算樂饗購指定百貨，簽單特店名是品牌本身；獨立門市也不在指定名單",
+      "pay": [],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "不適用指定回饋",
+      "name": "Gap",
+      "aliases": [],
+      "note": "百貨店中櫃不算樂饗購指定百貨，簽單特店名是品牌本身；獨立門市也不在指定名單",
+      "pay": [],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "不適用指定回饋",
+      "name": "無印良品",
+      "aliases": [
+        "MUJI"
+      ],
+      "note": "百貨店中櫃不算樂饗購指定百貨，簽單特店名是品牌本身；獨立門市也不在指定名單",
+      "pay": [],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "不適用指定回饋",
+      "name": "lululemon",
+      "aliases": [],
+      "note": "百貨店中櫃不算樂饗購指定百貨，簽單特店名是品牌本身；獨立門市也不在指定名單",
+      "pay": [],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "不適用指定回饋",
+      "name": "Apple Store",
+      "aliases": [
+        "蘋果直營店"
+      ],
+      "note": "Apple Store 不在玩數位／樂饗購指定通路，一般消費 0.3%",
+      "pay": [],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "不適用指定回饋",
+      "name": "OK 超商",
+      "aliases": [
+        "OKmart"
+      ],
+      "note": "OK 超商不在集精選／台塑家指定超商名單",
+      "pay": [],
+      "periods": [
+        "2026",
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "淘寶",
+      "aliases": [
+        "天貓",
+        "Taobao"
+      ],
+      "note": "2027 上半年起玩數位移除淘寶／天貓，只剩一般消費 0.3%",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "Booking.com",
+      "aliases": [
+        "Booking"
+      ],
+      "note": "2027 上半年起趣旅行移除；到店付款可改以海外實體認定",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "Airbnb",
+      "aliases": [],
+      "note": "2027 上半年起趣旅行移除；到店付款可改以海外實體認定",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "IKEA 宜家家居",
+      "aliases": [
+        "IKEA",
+        "宜家"
+      ],
+      "note": "2027 上半年起集精選移除，只剩一般消費 0.3%",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "家樂福",
+      "aliases": [
+        "萬家福",
+        "樂家康"
+      ],
+      "note": "2027 上半年起集精選移除，只剩一般消費 0.3%",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "iRent",
+      "aliases": [],
+      "note": "2027 上半年起趣旅行移除此通路",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "和運租車",
+      "aliases": [
+        "和運"
+      ],
+      "note": "2027 上半年起趣旅行移除此通路",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "格上租車",
+      "aliases": [
+        "格上"
+      ],
+      "note": "2027 上半年起趣旅行移除此通路",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "燦星旅遊",
+      "aliases": [
+        "燦星"
+      ],
+      "note": "2027 上半年起趣旅行移除此通路",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "長汎假期",
+      "aliases": [
+        "長汎"
+      ],
+      "note": "2027 上半年起趣旅行移除此通路",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    },
+    {
+      "plan": null,
+      "category": "本期已移除",
+      "name": "理想旅遊",
+      "aliases": [],
+      "note": "2027 上半年起趣旅行移除此通路",
+      "pay": [],
+      "periods": [
+        "2027H1"
+      ]
+    }
+  ]
+}
