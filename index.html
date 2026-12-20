@@ -36,9 +36,17 @@ background:var(--card);color:var(--text);font-size:15px;font-weight:700;text-ali
 #top .payline{font-size:17px}
 .chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
 background:var(--card);color:var(--text);font-size:15px}
-#top{display:none;background:var(--accent-bg);border-left:3px solid var(--accent);
+#top{display:none;background:var(--accent-bg);border-left:6px solid var(--accent);
 border-radius:14px;padding:20px 16px;margin-bottom:24px}
-#top .plan{font-size:34px;font-weight:700;line-height:1.2}
+#top .plan{font-size:40px;font-weight:800;line-height:1.2;color:var(--accent)}
+#top .paytitle{font-size:15px;font-weight:700;margin-top:16px}
+.paylist{margin:8px 0 0;padding:0;list-style:none}
+.paylist li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--accent);
+border-radius:12px;padding:12px 16px;margin-top:8px;font-size:20px;font-weight:800}
+.paylist .no{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;
+border-radius:999px;background:var(--accent);color:#fff;font-size:15px;font-weight:800}
+.result .paylist li{font-size:17px;padding:8px 12px}
+.result .paytitle{font-size:13px;color:var(--muted);margin-top:8px}
 #top .rate{font-size:17px;margin-top:4px;font-variant-numeric:tabular-nums}
 #top .hint{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
 .section{font-size:13px;color:var(--muted);margin:0 0 4px}
@@ -349,7 +357,7 @@ if (typeof module !== "undefined") module.exports = { CUBE_META, ENTRIES, recomm
 <script>
 var $ = function(id){return document.getElementById(id)};
 var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPlan: null };
-["711","全聯","餐廳","百貨","海外實體","酷澎"].forEach(function(c){
+["711","全聯","大全聯","全家","家樂福","酷澎","蝦皮","餐廳","百貨","海外實體","Agoda","中油","台塑加油","萊爾富","Netflix","高鐵","麥當勞","Uber Eats","屈臣氏","IKEA"].forEach(function(c){
   var b=document.createElement("button"); b.textContent=c;
   b.onclick=function(){$("q").value=c; run();}; $("chips").appendChild(b);
 });
@@ -365,6 +373,16 @@ document.querySelectorAll("#levelSeg button").forEach(function(b){
 });
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var PAY_LIST = { direct:["實體卡","Apple Pay 等國際 Pay"], quanpay:["全支付綁 CUBE 卡"],
+  pxpay:["PX Pay 綁 CUBE 卡"], open:["OPEN 錢包"], famipay:["My FamiPay"],
+  taishanpay:["台塑石油 Pay"], third:["LINE Pay／街口等第三方支付"] };
+function payListHtml(pays){
+  var items = [];
+  pays.forEach(function(p){ (PAY_LIST[p]||[CUBE_META.payLabels[p]]).forEach(function(x){ items.push(x); }); });
+  return '<ol class="paylist">' + items.map(function(x,i){
+    return '<li><span class="no">'+(i+1)+'</span>'+esc(x)+'</li>';
+  }).join("") + '</ol>';
+}
 function run(){
   var todayPeriod = periodForDate(new Date());
   var sel = $("period").value;
@@ -378,7 +396,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-20 v4";
+    " · 介面 2026-12-20 v5";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
@@ -411,8 +429,7 @@ function run(){
   if (best) {
     state.topPlan = best.plan;
     top.style.display="block";
-    var payLine = '<div class="payline">付款用：' +
-      best.pay.map(function(p){return esc(CUBE_META.payLabels[p])}).join("／") + '</div>';
+    var payLine = '<div class="paytitle">付款用：</div>' + payListHtml(best.pay);
     top.innerHTML = '<div class="plan">切「'+esc(best.plan)+'」</div>' +
       '<div class="rate">'+esc(best.name)+' · 回饋 '+best.rate+'%' +
       (best.points!==null ? ' · 約 '+best.points+' 點' : '') + '</div>' + payLine +
@@ -420,7 +437,7 @@ function run(){
   }
   box.innerHTML = '<p class="section">全部結果（'+out.results.length+'）· 依回饋率排序</p>' +
   out.results.map(function(r){
-    var payText = r.plan ? "適用付款：" + r.pay.map(function(p){return CUBE_META.payLabels[p]}).join("／") : "";
+    var payText = r.plan ? '<div class="paytitle">適用付款：</div>' + payListHtml(r.pay) : "";
     var invalid = !r.plan || !r.payOk;
     var tag = !r.plan ? '<span class="tag bad">■ 不適用</span>'
       : (!r.payOk ? '<span class="tag warn">▲ 付款方式不符</span>'
@@ -430,7 +447,7 @@ function run(){
       '<div class="rate">'+r.rate+'%</div></div>' +
       '<div class="meta">'+tag+esc(r.category)+
       (r.points!==null && r.plan ? ' · 約 '+r.points+' 點' : '') + '</div>' +
-      (payText ? '<div class="payline">'+esc(payText)+'</div>' : '') +
+      payText +
       (r.note ? '<div class="meta">'+esc(r.note)+'</div>' : '') + '</div>';
   }).join("");
 }
