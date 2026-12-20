@@ -24,6 +24,12 @@ border:1px solid var(--line);background:var(--card);color:var(--text);outline:no
 #clear{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;
 color:var(--muted);font-size:17px;display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
+#backRow{display:none;align-items:center;gap:12px;margin-bottom:16px}
+#backBtn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+background:var(--card);color:var(--text);font-size:15px;font-weight:700}
+#storeName{font-size:28px;font-weight:800}
+body.focused .search,body.focused #chips{display:none}
+body.focused #backRow{display:flex}
 .paygrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 24px}
 .paygrid button{min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);
 background:var(--card);color:var(--text);font-size:15px;font-weight:700;text-align:left}
@@ -96,6 +102,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:24px}
 <div class="sub" id="sub"></div>
 <div class="banner" id="banner"></div>
 
+<div id="backRow"><button id="backBtn">← 返回</button><div id="storeName"></div></div>
 <div class="search">
 <input type="text" id="q" placeholder="搜尋店家或消費類型，例：石二鍋、711、餐廳" autocomplete="off">
 <button id="clear" aria-label="清除搜尋">✕</button>
@@ -373,9 +380,20 @@ CHIPS_LABELS.forEach(function(label){
     b.appendChild(span);
   }
   b.appendChild(document.createTextNode(label));
-  b.onclick=function(){$("q").value=label; run();}; $("chips").appendChild(b);
+  b.onclick=function(){$("q").value=label; setFocus(true); run(); window.scrollTo(0,0);}; $("chips").appendChild(b);
 });
-$("clear").onclick=function(){$("q").value=""; run(); $("q").focus();};
+$("clear").onclick=function(){$("q").value=""; setFocus(false); run(); $("q").focus();};
+function setFocus(on){
+  document.body.className = on ? "focused" : "";
+  if (on) $("storeName").textContent = $("q").value.trim();
+}
+$("backBtn").onclick=function(){ $("q").value=""; setFocus(false); run(); window.scrollTo(0,0); };
+$("q").addEventListener("keydown",function(e){
+  if (e.key==="Enter" && $("q").value.trim()) { setFocus(true); $("q").blur(); window.scrollTo(0,0); }
+});
+$("q").addEventListener("blur",function(){
+  if ($("q").value.trim()) setFocus(true);
+});
 function paintLevel(){
   document.querySelectorAll("#levelSeg button").forEach(function(b){
     b.className = parseInt(b.dataset.v,10)===state.level ? "on" : "";
@@ -410,7 +428,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-20 v8";
+    " · 介面 2026-12-21 v9";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
@@ -435,7 +453,7 @@ function run(){
       '<button data-fb="加油">加油站</button>' +
       '</div>都不是的話，就是一般消費 0.3%，不用切方案。</div>';
     box.querySelectorAll("[data-fb]").forEach(function(b){
-      b.onclick=function(){$("q").value=b.dataset.fb; run();};
+      b.onclick=function(){$("q").value=b.dataset.fb; setFocus(true); run(); window.scrollTo(0,0);};
     });
     return;
   }
@@ -481,7 +499,7 @@ $("foot").innerHTML = "非官方工具，資料依國泰世華 CUBE 權益方案
   "指定消費限直接刷卡或 Apple Pay 等國際 Pay（全支付、PX Pay、OPEN 錢包、My FamiPay 僅限資料中標示的通路）。" +
   "搜尋在本機完成，不上傳店名。";
 var params = new URLSearchParams(location.search);
-if (params.get("q")) $("q").value = params.get("q");
+if (params.get("q")) { $("q").value = params.get("q"); setFocus(true); }
 paintLevel(); run();
 </script>
 </body>
