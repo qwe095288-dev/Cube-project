@@ -47,6 +47,8 @@ border-radius:16px;padding:16px;margin-bottom:12px;text-align:center}
 color:var(--accent);font-size:12px;font-weight:700;margin-right:6px}
 .tag.bad{background:var(--bad-bg);color:var(--bad)}
 .empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:15px;line-height:1.6}
+.empty .chips{justify-content:center}
+.empty .chips button{font-size:15px;padding:10px 16px}
 .actions{display:flex;gap:10px;margin-top:4px}
 .actions a,.actions button{flex:1;text-align:center;padding:14px 0;border-radius:14px;
 font-size:16px;font-weight:700;text-decoration:none;border:1px solid var(--line);
@@ -173,8 +175,10 @@ add("樂饗購", "國內指定百貨", ["遠東 SOGO 百貨|SOGO|太平洋崇光
   { note: "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA" });
 add("樂饗購", "國內外送平台", ["Uber Eats|UberEats|優食", "foodpanda|熊貓外送"],
   { note: "Uber Eats 不含 Uber One 會員費" });
-add("樂饗購", "國內餐飲", ["國內餐廳|餐廳|吃飯|餐飲|小吃|手搖飲|早餐店",
-  "麥當勞|McDonald's", "50嵐", "八方雲集", "拉亞漢堡", "麻古茶坊", "SUBWAY"],
+add("樂饗購", "國內餐飲", ["國內餐廳|餐廳|吃飯|餐飲|小吃|手搖飲|早餐店|火鍋|燒肉|壽司|拉麵|咖啡廳|飲料店|便當",
+  "麥當勞|McDonald's", "50嵐", "八方雲集", "拉亞漢堡", "麻古茶坊", "SUBWAY",
+  "石二鍋", "王品牛排|王品", "西堤牛排|西堤", "陶板屋", "聚火鍋", "原燒", "夏慕尼",
+  "品田牧場", "青花驕", "享鴨", "莆田", "藝奇", "hot 7|hot7"],
   { note: "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業" });
 add("樂饗購", "國內藥妝", ["康是美", "屈臣氏|Watsons"]);
 
@@ -373,7 +377,18 @@ function run(){
   state.topPlan = null; top.style.display="none";
   if (!$("q").value.trim()) { box.innerHTML=""; return; }
   if (!out.results.length) {
-    box.innerHTML = '<div class="empty">查不到這家店。<br>可能不在指定通路（一般消費 0.3%），<br>或試試消費類型：餐廳、百貨、海外實體、超商、加油。</div>';
+    var qv = esc($("q").value.trim());
+    box.innerHTML = '<div class="empty">「'+qv+'」不在指定店家名單裡。<br>' +
+      '餐飲、百貨、海外實體這類是看消費類型（MCC）認定的，不用逐店收錄。<br>它比較接近哪一種？' +
+      '<div class="chips">' +
+      '<button data-fb="餐廳">餐廳／手搖飲</button>' +
+      '<button data-fb="百貨">百貨／購物中心</button>' +
+      '<button data-fb="海外實體">海外實體店</button>' +
+      '<button data-fb="加油">加油站</button>' +
+      '</div>都不是的話，就是一般消費 0.3%，不用切方案。</div>';
+    box.querySelectorAll("[data-fb]").forEach(function(b){
+      b.onclick=function(){$("q").value=b.dataset.fb; run();};
+    });
     return;
   }
   var best = out.results.filter(function(r){return r.plan && r.payOk})[0];
