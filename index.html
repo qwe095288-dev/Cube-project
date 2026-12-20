@@ -91,23 +91,11 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:24px}
 </div>
 <div class="chips" id="chips"></div>
 
-<p class="paylabel">付款方式 <span>▲ 選錯回饋直接變 0.3%</span></p>
-<div class="paygrid" id="payGrid">
-<button data-pay="direct">實體卡／Apple Pay<small>等國際 Pay</small></button>
-<button data-pay="quanpay">全支付<small>綁 CUBE 卡</small></button>
-<button data-pay="pxpay">PX Pay<small>綁 CUBE 卡</small></button>
-<button data-pay="open">OPEN 錢包<small>7-ELEVEN</small></button>
-<button data-pay="famipay">My FamiPay<small>全家</small></button>
-<button data-pay="taishanpay">台塑石油 Pay<small>台塑加油站</small></button>
-<button data-pay="third">LINE Pay／街口等<small>第三方支付</small></button>
-<button data-pay="unknown">還沒決定<small>先看全部方案</small></button>
-</div>
-
 <div id="top"></div>
 <div id="results"></div>
 
 <details id="more">
-<summary>更多設定<span class="sum" id="sum"></span></summary>
+<summary>試算回饋點數<span class="sum" id="sum"></span></summary>
 <label>你的權益等級 Level</label>
 <div class="seg" id="levelSeg">
 <button data-v="1">Level 1 · 2%</button><button data-v="2">Level 2 · 3%</button><button data-v="3">Level 3 · 3.3%</button>
@@ -119,7 +107,6 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:24px}
 <option value="2026">2026 全年</option>
 <option value="2027H1">2027 上半年</option>
 </select>
-<label class="check"><input type="checkbox" id="switched">今天已切換過方案</label>
 </details>
 
 <footer id="foot"></footer>
@@ -361,17 +348,12 @@ if (typeof module !== "undefined") module.exports = { CUBE_META, ENTRIES, recomm
 </script>
 <script>
 var $ = function(id){return document.getElementById(id)};
-var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPlan: null,
-  pay: localStorage.getItem("cubePay")||"unknown" };
+var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPlan: null };
 ["711","全聯","餐廳","百貨","海外實體","酷澎"].forEach(function(c){
   var b=document.createElement("button"); b.textContent=c;
   b.onclick=function(){$("q").value=c; run();}; $("chips").appendChild(b);
 });
 $("clear").onclick=function(){$("q").value=""; run(); $("q").focus();};
-function paintPay(){
-  document.querySelectorAll("#payGrid button").forEach(function(b){
-    b.className = b.dataset.pay===state.pay ? "on" : "";
-  });
 }
 document.querySelectorAll("#payGrid button").forEach(function(b){
   b.onclick=function(){ state.pay=b.dataset.pay;
@@ -384,7 +366,7 @@ function paintLevel(){
 }
 document.querySelectorAll("#levelSeg button").forEach(function(b){
   b.onclick=function(){ state.level=parseInt(b.dataset.v,10);
-    localStorage.setItem("cubeLevel", state.level); paintLevel(); paintPay(); run(); };
+    localStorage.setItem("cubeLevel", state.level); paintLevel(); run(); };
 });
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -400,17 +382,13 @@ function run(){
     banner.className="banner warn";
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
-  if ($("switched").checked) {
-    banner.className="banner bad";
-    banner.textContent="■ 今天已切換過方案，每天限切一次，今天無法再改。";
-  }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-20 v3";
+    " · 介面 2026-12-20 v4";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
   var amount = parseFloat($("amount").value) || 0;
-  var out = recommend($("q").value, {level: state.level, pay: state.pay,
+  var out = recommend($("q").value, {level: state.level, pay: "unknown",
     amount: amount, period: period});
   var box = $("results"), top = $("top");
   state.topPlan = null; top.style.display="none";
@@ -438,9 +416,8 @@ function run(){
   if (best) {
     state.topPlan = best.plan;
     top.style.display="block";
-    var payLine = state.pay==="unknown"
-      ? '<div class="payline" style="color:var(--warn)">▲ 先選上面付款方式，選錯只有 0.3%</div>'
-      : '<div class="payline">用「'+esc(CUBE_META.payLabels[state.pay])+'」付款</div>';
+    var payLine = '<div class="payline">付款用：' +
+      best.pay.map(function(p){return esc(CUBE_META.payLabels[p])}).join("／") + '</div>';
     top.innerHTML = '<div class="plan">切「'+esc(best.plan)+'」</div>' +
       '<div class="rate">'+esc(best.name)+' · 回饋 '+best.rate+'%' +
       (best.points!==null ? ' · 約 '+best.points+' 點' : '') + '</div>' + payLine +
@@ -448,7 +425,7 @@ function run(){
   }
   box.innerHTML = '<p class="section">全部結果（'+out.results.length+'）· 依回饋率排序</p>' +
   out.results.map(function(r){
-    var payText = r.plan ? "付款：" + r.pay.map(function(p){return CUBE_META.payLabels[p]}).join("／") : "";
+    var payText = r.plan ? "適用付款：" + r.pay.map(function(p){return CUBE_META.payLabels[p]}).join("／") : "";
     var invalid = !r.plan || !r.payOk;
     var tag = !r.plan ? '<span class="tag bad">■ 不適用</span>'
       : (!r.payOk ? '<span class="tag warn">▲ 付款方式不符</span>'
@@ -462,7 +439,7 @@ function run(){
       (r.note ? '<div class="meta">'+esc(r.note)+'</div>' : '') + '</div>';
   }).join("");
 }
-["q","amount","period","switched"].forEach(function(id){
+["q","amount","period"].forEach(function(id){
   $(id).addEventListener("input", run); $(id).addEventListener("change", run);
 });
 $("copyBtn").onclick = function(){
@@ -479,7 +456,7 @@ $("foot").innerHTML = "非官方工具，資料依國泰世華 CUBE 權益方案
   "搜尋在本機完成，不上傳店名。";
 var params = new URLSearchParams(location.search);
 if (params.get("q")) $("q").value = params.get("q");
-paintLevel(); paintPay(); run();
+paintLevel(); run();
 </script>
 </body>
 </html>
