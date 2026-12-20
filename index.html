@@ -35,7 +35,10 @@ background:var(--card);color:var(--text);font-size:15px;font-weight:700;text-ali
 .payline{font-size:15px;font-weight:700;margin-top:8px;line-height:1.5}
 #top .payline{font-size:17px}
 .chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
-background:var(--card);color:var(--text);font-size:15px}
+background:var(--card);color:var(--text);font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.chips button img{width:20px;height:20px;border-radius:4px;flex:none}
+.chips button .ico{width:20px;height:20px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+border-radius:4px;background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:800}
 #top{display:none;background:var(--accent-bg);border-left:6px solid var(--accent);
 border-radius:14px;padding:20px 16px;margin-bottom:24px}
 #top .plan{font-size:40px;font-weight:800;line-height:1.2;color:var(--accent)}
@@ -357,9 +360,26 @@ if (typeof module !== "undefined") module.exports = { CUBE_META, ENTRIES, recomm
 <script>
 var $ = function(id){return document.getElementById(id)};
 var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPlan: null };
-["711","全聯","大全聯","全家","家樂福","酷澎","蝦皮","餐廳","百貨","海外實體","Agoda","中油","台塑加油","萊爾富","Netflix","高鐵","麥當勞","Uber Eats","屈臣氏","IKEA"].forEach(function(c){
-  var b=document.createElement("button"); b.textContent=c;
-  b.onclick=function(){$("q").value=c; run();}; $("chips").appendChild(b);
+var CHIPS = [["711","7-11.com.tw"],["全聯","pxmart.com.tw"],["大全聯","pxmart.com.tw"],
+["全家","familymart.com.tw"],["家樂福","carrefour.com.tw"],["酷澎","coupang.com"],
+["蝦皮","shopee.tw"],["餐廳",null,"餐"],["百貨",null,"百"],["海外實體",null,"海"],
+["Agoda","agoda.com"],["中油","cpc.com.tw"],["台塑加油","fpcc.com.tw"],
+["萊爾富","hilife.com.tw"],["Netflix","netflix.com"],["高鐵","thsrc.com.tw"],
+["麥當勞","mcdonalds.com.tw"],["Uber Eats","ubereats.com"],["屈臣氏","watsons.com.tw"],["IKEA","ikea.com.tw"]];
+CHIPS.forEach(function(c){
+  var b=document.createElement("button");
+  if (c[1]) {
+    var img=document.createElement("img");
+    img.src="https://www.google.com/s2/favicons?domain="+c[1]+"&sz=64";
+    img.alt=""; img.loading="lazy";
+    img.onerror=function(){ img.remove(); };
+    b.appendChild(img);
+  } else {
+    var ico=document.createElement("span"); ico.className="ico"; ico.textContent=c[2];
+    b.appendChild(ico);
+  }
+  b.appendChild(document.createTextNode(c[0]));
+  b.onclick=function(){$("q").value=c[0]; run();}; $("chips").appendChild(b);
 });
 $("clear").onclick=function(){$("q").value=""; run(); $("q").focus();};
 function paintLevel(){
@@ -396,7 +416,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-20 v5";
+    " · 介面 2026-12-20 v6";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
