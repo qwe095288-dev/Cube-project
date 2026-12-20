@@ -466,7 +466,9 @@ function run(){
     });
     return;
   }
-  var best = out.results.filter(function(r){return r.plan && r.payOk})[0];
+  var exact = out.results.filter(function(r){return r.score >= 100});
+  var pool = exact.length ? exact : out.results;
+  var best = pool.filter(function(r){return r.plan && r.payOk})[0];
   if (best) {
     state.topPlan = best.plan;
     top.style.display="block";
