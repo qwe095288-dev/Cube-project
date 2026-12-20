@@ -361,7 +361,7 @@ if (typeof module !== "undefined") module.exports = { CUBE_META, ENTRIES, recomm
 var $ = function(id){return document.getElementById(id)};
 var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPlan: null };
 var CHIPS = [["711","7-11.com.tw"],["全聯","pxmart.com.tw"],["大全聯","pxmart.com.tw"],
-["全家","familymart.com.tw"],["家樂福","carrefour.com.tw"],["酷澎","coupang.com"],
+["全家","family.com.tw"],["家樂福","carrefour.com.tw"],["酷澎","coupang.com"],
 ["蝦皮","shopee.tw"],["餐廳",null,"餐"],["百貨",null,"百"],["海外實體",null,"海"],
 ["Agoda","agoda.com"],["中油","cpc.com.tw"],["台塑加油","fpcc.com.tw"],
 ["萊爾富","hilife.com.tw"],["Netflix","netflix.com"],["高鐵","thsrc.com.tw"],
@@ -372,7 +372,10 @@ CHIPS.forEach(function(c){
     var img=document.createElement("img");
     img.src="https://www.google.com/s2/favicons?domain="+c[1]+"&sz=64";
     img.alt=""; img.loading="lazy";
-    img.onerror=function(){ img.remove(); };
+    img.onerror=function(){
+      var ico=document.createElement("span"); ico.className="ico";
+      ico.textContent=c[0].charAt(0); img.replaceWith(ico);
+    };
     b.appendChild(img);
   } else {
     var ico=document.createElement("span"); ico.className="ico"; ico.textContent=c[2];
@@ -416,7 +419,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-20 v6";
+    " · 介面 2026-12-20 v7";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
