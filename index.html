@@ -37,6 +37,7 @@ background:var(--card);color:var(--text);font-size:15px;font-weight:700;text-ali
 .paygrid button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
 .paygrid button.on small{color:var(--accent)}
 .paylabel{font-size:15px;font-weight:700;margin:0}
+.notes ul{margin:4px 0 8px;padding-left:20px;font-size:14px;line-height:1.6}
 .paylabel span{color:var(--warn);font-size:13px;font-weight:700}
 .payline{font-size:15px;font-weight:700;margin-top:8px;line-height:1.5}
 #top .payline{font-size:17px}
@@ -140,8 +141,8 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:24px}
 // 資料期間：2026 全年 + 2027 上半年（2027/1/1~6/30），依國泰官方權益頁與公開整理，2026-12-20 查核。
 // 更新方式：只改這份檔案的 ENTRIES，介面與捷徑不用重做。
 const CUBE_META = {
-  version: "v1.0",
-  updated: "2026-12-20",
+  version: "v1.1",
+  updated: "2026-12-21",
   periods: {
     "2026":   { label: "2026 全年",     from: "2026-01-01", to: "2026-12-31" },
     "2027H1": { label: "2027 上半年",   from: "2027-01-01", to: "2027-06-30" }
@@ -182,13 +183,20 @@ function excludeP(names, note, periods) {
 // ---------- 玩數位 ----------
 add("玩數位", "AI 工具", ["ChatGPT", "Claude", "Canva", "Cursor", "Duolingo|多鄰國",
   "Gamma", "Gemini", "Notion", "Perplexity", "Speak"]);
-add("玩數位", "數位／串流平台", ["Apple 媒體服務|App Store|Apple Music|iCloud|蘋果訂閱",
-  "Google Play", "Disney+|迪士尼+", "Netflix|網飛", "Spotify", "YouTube Premium|YT Premium",
-  "Max|HBO Max"], { note: "Apple 媒體服務不含 Apple Store 購機" });
-add("玩數位", "網購平台", ["蝦皮購物|蝦皮|Shopee", "momo 購物網|momo|MOMO",
-  "PChome 24h 購物|PChome|pchome", "小樹購"],
-  { note: "PChome、小樹購不含儲值與電子票券" });
-add("玩數位", "國際電商", ["Coupang 酷澎|酷澎|Coupang"]);
+add("玩數位", "數位／串流平台", ["Apple 媒體服務|App Store|Apple Music|iCloud|蘋果訂閱"],
+  { note: "含 App Store、Apple Music、iCloud、Apple TV+、Apple Arcade、Apple One、iTunes 訂閱與購買，含 App 內透過 Apple ID 綁 CUBE 卡付款（如 LINE 代幣）；不含 Apple Store 交易；若該筆適用其他方案則依一般消費計算" });
+add("玩數位", "數位／串流平台", ["Google Play", "Disney+|迪士尼+", "Netflix|網飛",
+  "Spotify", "YouTube Premium|YT Premium", "Max|HBO Max"],
+  { note: "須直接刷 CUBE 卡或國際 Pay，透過 LINE Pay／街口等第三方支付綁卡不算指定消費" });
+add("玩數位", "網購平台", ["蝦皮購物|蝦皮|Shopee"],
+  { note: "台灣蝦皮全站消費；不含 LINE Pay、街口支付、Shopee Ads 廣告購買；黃金白銀等貴金屬、珠寶、遊戲點數、各類實體或電子票券（百貨禮券、餐飲券、電影票、住宿券、提貨券）不回饋；在販售排除商品的賣場（如遊戲點數旗艦店、蝦皮票券服務館）整筆訂單只回饋 0.3%，含一般商品" });
+add("玩數位", "網購平台", ["momo 購物網|momo|MOMO"],
+  { note: "僅限網路購物且以 momo-EC 請款；不含 momo 購物台、momo-TV" });
+add("玩數位", "網購平台", ["PChome 24h 購物|PChome|pchome"],
+  { note: "含線上購物、24h 購物、手機 App、PChome 24h 書店；不含商店街、支付連 PChomePay、海外代購、PChome 旅遊、平台代扣繳費與購買廣告；購物車含 PChome 儲值或電子票券時整筆訂單只回饋 0.3%，一般商品與排除商品請分開結帳" });
+add("玩數位", "網購平台", ["小樹購"], { note: "不含儲值與電子票券" });
+add("玩數位", "國際電商", ["Coupang 酷澎|酷澎|Coupang"],
+  { note: "台灣酷澎全站消費；不含 LINE Pay、街口支付等第三方支付交易" });
 add("玩數位", "國際電商", ["淘寶|天貓|Taobao"], { periods: ["2026"],
   note: "2027 上半年起玩數位移除淘寶／天貓" });
 
@@ -202,23 +210,24 @@ add("樂饗購", "國內指定百貨", ["遠東 SOGO 百貨|SOGO|太平洋崇光
   "耐斯廣場|耐斯", "夢時代", "漢神百貨|漢神", "漢神巨蛋", "新月廣場",
   "CITYLINK", "秀泰生活|秀泰", "環球購物中心|環球", "太平洋百貨",
   "華泰名品城|華泰", "SKM Park|草衙", "MITSUI OUTLET PARK|三井 OUTLET|林口三井|台中港三井|台南三井"],
-  { note: "以簽單特店名稱認定，百貨內店中櫃不算；統一時代不含 DREAM PLAZA" });
+  { note: "以刷卡簽單特店名稱認定，非發票商家名稱；百貨內店中櫃不算（如無印良品、UNIQLO、GU、Gap、H&M、ZARA、lululemon、台北 101 的 Apple Store）；統一時代不含 DREAM PLAZA" });
 add("樂饗購", "國內外送平台", ["Uber Eats|UberEats|優食", "foodpanda|熊貓外送"],
   { note: "Uber Eats 不含 Uber One 會員費" });
 add("樂饗購", "國內餐飲", ["國內餐廳|餐廳|吃飯|餐飲|小吃|手搖飲|早餐店|火鍋|燒肉|壽司|拉麵|咖啡廳|飲料店|便當",
   "麥當勞|McDonald's", "50嵐", "八方雲集", "拉亞漢堡", "麻古茶坊", "SUBWAY",
   "石二鍋", "王品牛排|王品", "西堤牛排|西堤", "陶板屋", "聚火鍋", "原燒", "夏慕尼",
   "品田牧場", "青花驕", "享鴨", "莆田", "藝奇", "hot 7|hot7"],
-  { note: "以餐飲 MCC 認定，不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業" });
+  { note: "以餐飲 MCC 認定，涵蓋聯合信用卡中心小額支付平台餐廳（早餐店、咖啡店、連鎖速食、手搖飲、小型餐飲）；不含餐券；百貨／飯店內餐廳可能被認列為百貨或旅館業，以簽單特店名稱與 MCC 為準" });
 add("樂饗購", "國內藥妝", ["康是美", "屈臣氏|Watsons"]);
 
 // ---------- 趣旅行 ----------
 add("趣旅行", "指定海外消費", ["海外實體消費|海外實體|國外刷卡|出國刷卡|日本刷卡|韓國刷卡"],
-  { note: "含國外餐飲、飯店到店付款；線上跨境交易不算海外實體" });
+  { note: "含國外餐飲、飯店到店付款；線上跨境交易不算海外實體；幣別非新臺幣、或特店登記國別／收單機構非臺灣即屬國外交易，另收國外交易手續費，.tw 網域不代表境內特店" });
 add("趣旅行", "日本指定遊樂園", ["東京迪士尼樂園|東京迪士尼", "東京華納兄弟哈利波特影城|哈利波特影城",
   "大阪環球影城|USJ|環球影城"]);
 add("趣旅行", "國內外交通", ["SUICA|西瓜卡", "PASMO", "ICOCA", "Uber|優步", "Grab",
-  "台灣高鐵|高鐵|THSR", "yoxi", "台灣大車隊|55688"]);
+  "台灣高鐵|高鐵|THSR", "yoxi", "台灣大車隊|55688"],
+  { note: "國內交通僅限短程叫車服務；不含長租車、機場接送、代駕、企業長租、訂閱租賃、中古車租賃" });
 add("趣旅行", "國內外交通", ["iRent", "和運租車|和運", "格上租車|格上"],
   { periods: ["2026"], note: "2027 上半年起趣旅行移除租車通路" });
 add("趣旅行", "指定航空公司", ["中華航空|華航", "長榮航空|長榮", "星宇航空|星宇",
@@ -226,39 +235,39 @@ add("趣旅行", "指定航空公司", ["中華航空|華航", "長榮航空|長
   "捷星航空|捷星", "日本航空|日航|JAL", "ANA 全日空|ANA", "亞洲航空|亞航",
   "聯合航空", "新加坡航空|新航", "越捷航空|越捷", "大韓航空", "達美航空",
   "土耳其航空", "卡達航空", "法國航空"],
-  { note: "限航空公司官網、臨櫃或 App 購票，旅行社／OTA 買機票不算" });
+  { note: "限航空公司臨櫃、官網或 App 購買機票；旅行社、線上旅遊平台、旗下子公司購票不算；機上免稅商品、機場商店、貴賓室、哩程數、套裝行程、哩程兌換機票的附加費用不算" });
 add("趣旅行", "指定飯店住宿", ["國內飯店住宿|飯店住宿|國內住宿"],
-  { periods: ["2026"], note: "2027 起國內飯店只限指定 10 大集團" });
+  { periods: ["2026"], note: "限指定飯店集團臨櫃或官網刷卡訂房，且 MCC 為住宿類（3500~3999、7011、7012、7032、7033）；旅行社訂房、官網機+酒／樂園套票不算；2027 起國內飯店只限指定 10 大集團" });
 add("趣旅行", "指定國內飯店", ["國泰飯店觀光事業|國泰飯店", "台灣萬豪國際集團|萬豪",
   "晶華國際酒店集團|晶華", "台灣洲際酒店集團|洲際", "寒舍集團|寒舍",
   "雲朗觀光|雲朗", "煙波國際觀光集團|煙波", "台灣長榮酒店|長榮酒店",
   "老爺酒店集團|老爺", "虹夕諾雅谷關|虹夕諾雅"],
-  { periods: ["2027H1"], note: "限飯店臨櫃或官網訂房" });
+  { periods: ["2027H1"], note: "限指定飯店集團臨櫃或官網刷卡訂房，且 MCC 為住宿類；旅行社訂房、官網機+酒／樂園套票不算" });
 add("趣旅行", "指定海外飯店", ["星野集團|星野", "全球迪士尼飯店|迪士尼飯店", "東橫 INN|東橫inn"]);
 add("趣旅行", "旅遊／訂房平台", ["KKday", "Klook|客路", "Agoda", "Trip.com",
   "ezTravel 易遊網|易遊網|ezTravel"],
-  { note: "到店付款以實際扣款日方案認定；海外平台有授權時間差，建議前後幾天維持趣旅行" });
+  { note: "先訂後付／到店付款以飯店實際扣款日方案認定，預授權當下不算；Agoda、Trip.com 等海外平台有授權時間差，建議延長維持趣旅行天數；到店付款可能改以飯店住宿認定，不適用訂房平台權益" });
 add("趣旅行", "旅遊／訂房平台", ["Booking.com|Booking", "Airbnb"],
   { periods: ["2026"], note: "2027 上半年起趣旅行移除 Booking.com／Airbnb；到店付款改以海外實體認定" });
 add("趣旅行", "指定旅行社", ["雄獅旅遊|雄獅", "可樂旅遊|可樂", "東南旅遊|東南",
   "五福旅遊|五福", "山富旅遊|山富", "鳳凰旅行社|鳳凰", "Ezfly 易飛網|易飛網|Ezfly",
-  "永利旅行社|永利", "三賀旅行社|三賀"], { note: "限直營" });
+  "永利旅行社|永利", "三賀旅行社|三賀"], { note: "限指定旅行社直營購買旅遊商品；加盟店、旗下子公司消費不算" });
 add("趣旅行", "指定旅行社", ["燦星旅遊|燦星", "長汎假期|長汎", "理想旅遊"],
   { periods: ["2026"], note: "2027 上半年起移除" });
 
 // ---------- 集精選 ----------
 add("集精選", "充電站與停車費", ["U-POWER", "EVOASIS", "EVALUE", "iCharging",
-  "車麻吉", "uTagGo"], { note: "車麻吉不含加油、充電；uTagGo 不含月租停車" });
+  "車麻吉", "uTagGo"], { note: "充電站消費包含指定商戶透過綠界、藍新支付平台的交易（此為第三方支付排除的例外）；車麻吉不含加油、充電；uTagGo 不含月租停車" });
 add("集精選", "充電站", ["TAIL"], { periods: ["2026"], note: "2027 上半年起移除 TAIL" });
 add("集精選", "量販超市", ["LOPIA 台灣|LOPIA|樂比亞"]);
 add("集精選", "量販超市", ["家樂福|萬家福|樂家康"], { periods: ["2026"],
   note: "2027 上半年起集精選移除家樂福（萬家福、樂家康）" });
 add("集精選", "量販超市", ["全聯福利中心|全聯"], { periods: ["2026"],
   pay: ["direct", "pxpay"], note: "限實體門市，不含大全聯；2027 起改切全支付" });
-add("集精選", "指定加油", ["台灣中油直營站|中油|加油站|加油"], { note: "限中油直營站，加盟站不算" });
+add("集精選", "指定加油", ["台灣中油直營站|中油|加油站|加油"], { note: "限中油直營站，加盟站不算；菸品、代收代售、禮券購買排除" });
 add("集精選", "指定超商", ["7-ELEVEN|7-11|711|統一超商|超商"],
   { periods: ["2026"], pay: ["direct", "open"],
-    note: "限實體門市；2027 起 7-ELEVEN 改切台塑家" });
+    note: "限實體門市；菸品、代收代售、禮券購買排除；2027 起 7-ELEVEN 改切台塑家" });
 add("集精選", "指定超商", ["全家便利商店|全家|FamilyMart|超商"],
   { pay: ["direct", "famipay"], note: "限實體門市" });
 add("集精選", "生活家居", ["IKEA 宜家家居|IKEA|宜家"], { periods: ["2026"],
@@ -267,7 +276,7 @@ add("集精選", "生活家居", ["IKEA 宜家家居|IKEA|宜家"], { periods: [
 // ---------- 台塑家 ----------
 add("台塑家", "指定加油站", ["台塑石油|台塑加油站|加油站|加油", "台亞石油|台亞",
   "福懋加油站|福懋", "統一速邁樂|速邁樂"],
-  { pay: ["direct", "taishanpay"], note: "限指定台塑加油站（速邁樂限本島），排除電子支付掃碼與儲值" });
+  { pay: ["direct", "taishanpay"], note: "限台塑石油、台亞、福懋、統一速邁樂（限本島）指定加油站；須實體卡或 Apple／Samsung／Google／Garmin Pay、台塑石油 Pay；排除網路交易、儲值卡、錢包儲值與電子支付掃碼（icash Pay、街口、LINE Pay、台灣 Pay、悠遊付、OPEN 錢包等）" });
 add("台塑家", "健康生活", ["台塑生醫", "長庚生技", "台塑蔬菜", "台塑購物網"],
   { note: "台塑生醫、長庚生技、台塑蔬菜限實體門市" });
 add("台塑家", "指定超商", ["7-ELEVEN|7-11|711|統一超商|超商"],
@@ -283,7 +292,7 @@ add("全支付", "量販超市", ["全聯福利中心|全聯"], { periods: ["202
   note: "2027 起全聯用 PX Pay 綁 CUBE 卡也算全支付方案 2%" });
 add("全支付", "量販超市", ["大全聯"], { pay: ["quanpay"], note: "大全聯限全支付綁卡" });
 add("全支付", "全支付國內通路", ["全支付合作通路|全支付通路|全支付"],
-  { pay: ["quanpay"], note: "排除繳稅、繳費、儲值、乘車碼、菸酒、代收代售、禮券等" });
+  { pay: ["quanpay"], note: "須選定全支付方案並以全支付綁 CUBE 卡；排除繳稅、繳費、跨境支付、儲值、公益捐款、乘車碼、菸酒、代收代售、一歲以下嬰兒奶粉、紙本／電子禮券、福利卡兌換與公告排除商品" });
 
 // ---------- 明確排除 ----------
 exclude(["UNIQLO|優衣庫", "GU", "ZARA", "H&M", "Gap", "無印良品|MUJI", "lululemon"],
@@ -428,7 +437,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-21 v9";
+    " · 介面 2026-12-21 v10";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
@@ -451,7 +460,7 @@ function run(){
       '<button data-fb="百貨">百貨／購物中心</button>' +
       '<button data-fb="海外實體">海外實體店</button>' +
       '<button data-fb="加油">加油站</button>' +
-      '</div>都不是的話，就是一般消費 0.3%，不用切方案。</div>';
+      '</div>都不是的話，就是一般消費 0.3%，不用切方案。例外：便利超商、全聯、大全聯、稅款、學費、公用事業費、悠遊卡／一卡通／icash 加值等不算一般消費，未切對方案可能 0 回饋。</div>';
     box.querySelectorAll("[data-fb]").forEach(function(b){
       b.onclick=function(){$("q").value=b.dataset.fb; setFocus(true); run(); window.scrollTo(0,0);};
     });
@@ -465,7 +474,10 @@ function run(){
     top.innerHTML = '<div class="plan">切「'+esc(best.plan)+'」</div>' +
       '<div class="rate">'+esc(best.name)+' · 回饋 '+best.rate+'%' +
       (best.points!==null ? ' · 約 '+best.points+' 點' : '') + '</div>' + payLine +
-      '<div class="hint">每天限切換一次，切換後追溯當日 00:00 起的消費；先想今天最大筆是不是這筆。</div>';
+      (best.note ? '<div class="notes"><div class="paytitle">注意事項：</div><ul>' +
+        best.note.split('；').map(function(x){return '<li>'+esc(x)+'</li>';}).join('') +
+        '</ul></div>' : '') +
+      '<div class="hint">每天限切換一次，切換後追溯當日 00:00 起的消費；先想今天最大筆是不是這筆。分期付款僅 0.3%。</div>';
   }
   box.innerHTML = '<p class="section">全部結果（'+out.results.length+'）· 依回饋率排序</p>' +
   out.results.map(function(r){
