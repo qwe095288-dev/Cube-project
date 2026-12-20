@@ -371,7 +371,7 @@ function run(){
     banner.textContent="■ 你今天已切換過方案，每天只能切換一次，今天無法再改。以下推薦只能等明天，或確認目前方案是否已符合。";
   }
   $("sub").textContent = "資料期間：" + CUBE_META.periods[period].label +
-    "（" + CUBE_META.periods[period].from + " ~ " + CUBE_META.periods[period].to + "）· 資料版本 " + CUBE_META.version;
+    "（" + CUBE_META.periods[period].from + " ~ " + CUBE_META.periods[period].to + "）· 資料版本 " + CUBE_META.version + " · 介面 2026-12-20 UI規則版";
   var amount = parseFloat($("amount").value) || 0;
   var out = recommend($("q").value, {level: state.level, pay: $("pay").value,
     amount: amount, period: period});
