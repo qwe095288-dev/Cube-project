@@ -363,14 +363,14 @@ var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPla
 var CHIPS = [["711","7-11.com.tw"],["全聯","pxmart.com.tw"],["大全聯","pxmart.com.tw"],
 ["全家","family.com.tw"],["家樂福","carrefour.com.tw"],["酷澎","coupang.com"],
 ["蝦皮","shopee.tw"],["餐廳",null,"餐"],["百貨",null,"百"],["海外實體",null,"海"],
-["Agoda","agoda.com"],["中油","cpc.com.tw"],["台塑加油","fpcc.com.tw"],
-["萊爾富","hilife.com.tw"],["Netflix","netflix.com"],["高鐵","thsrc.com.tw"],
+["Agoda","agoda.com"],["中油","https://icons.duckduckgo.com/ip3/cpc.com.tw.ico"],["台塑加油","https://icons.duckduckgo.com/ip3/fpcc.com.tw.ico"],
+["萊爾富","https://icons.duckduckgo.com/ip3/hilife.com.tw.ico"],["Netflix","netflix.com"],["高鐵","https://icons.duckduckgo.com/ip3/thsrc.com.tw.ico"],
 ["麥當勞","mcdonalds.com.tw"],["Uber Eats","ubereats.com"],["屈臣氏","watsons.com.tw"],["IKEA","ikea.com.tw"]];
 CHIPS.forEach(function(c){
   var b=document.createElement("button");
   if (c[1]) {
     var img=document.createElement("img");
-    img.src="https://www.google.com/s2/favicons?domain="+c[1]+"&sz=64";
+    img.src = c[1].indexOf("http")===0 ? c[1] : "https://www.google.com/s2/favicons?domain="+c[1]+"&sz=64";
     img.alt=""; img.loading="lazy";
     img.onerror=function(){
       var ico=document.createElement("span"); ico.className="ico";
