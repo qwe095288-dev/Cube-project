@@ -354,11 +354,6 @@ var state = { level: parseInt(localStorage.getItem("cubeLevel")||"1",10), topPla
   b.onclick=function(){$("q").value=c; run();}; $("chips").appendChild(b);
 });
 $("clear").onclick=function(){$("q").value=""; run(); $("q").focus();};
-}
-document.querySelectorAll("#payGrid button").forEach(function(b){
-  b.onclick=function(){ state.pay=b.dataset.pay;
-    localStorage.setItem("cubePay", state.pay); paintPay(); run(); };
-});
 function paintLevel(){
   document.querySelectorAll("#levelSeg button").forEach(function(b){
     b.className = parseInt(b.dataset.v,10)===state.level ? "on" : "";
