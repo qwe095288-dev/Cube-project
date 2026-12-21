@@ -553,7 +553,7 @@ function updateReport(q, out){
   if(!q) return;
   var text=reportText(q,out);
   var lines=text.split("\n");
-  $("reportMail").href="mailto:pan-muse-5866@muse.ai?subject="+encodeURIComponent(lines[0])+
+  $("reportMail").href="mailto:"+["pan-muse-5866","muse.ai"].join("@")+"?subject="+encodeURIComponent(lines[0])+
     "&body="+encodeURIComponent(lines.slice(1).join("\n"));
   $("reportCopy").onclick=function(){
     var btn=this;
@@ -575,7 +575,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-21 v15.1";
+    " · 介面 2026-12-21 v15.2";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
