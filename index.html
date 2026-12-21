@@ -122,6 +122,15 @@ touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:no
 body.has-plan .actions{display:block}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px}
 footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:24px}
+#reportBar{display:none;margin-top:20px;padding:16px;background:var(--card);border-radius:16px;
+box-shadow:0 2px 8px rgba(20,40,32,.06)}
+#reportBar .rt{font-size:15px;font-weight:800;margin-bottom:4px}
+#reportBar .rs{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+#reportBar .rbtns{display:flex;gap:10px}
+#reportBar a,#reportBar button{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;
+border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;
+border:1px solid var(--line);background:var(--card);color:var(--text);touch-action:manipulation}
+#reportBar a.primary{background:#04382a;color:#fff;border-color:#04382a}
 
 /* ===== Variant A: 深綠櫃台 ===== */
 body{position:relative;background:#e9efec;padding-top:22px}
@@ -196,6 +205,10 @@ body.focused{background:linear-gradient(180deg,#04382a 0,#0a7d5c 118px,#0c1210 1
 
 <div id="top"></div>
 <div id="results"></div>
+<div id="reportBar"><div class="rt">推薦有誤？</div>
+<div class="rs">回報內容會寄給製作者的 AI 助理查核，只帶查詢店名與版本，不帶個資。</div>
+<div class="rbtns"><a id="reportMail" class="primary" href="#">寄信回報</a>
+<button id="reportCopy" type="button">複製回報內容</button></div></div>
 
 <details id="more">
 <summary>試算回饋點數<span class="sum" id="sum"></span></summary>
@@ -522,6 +535,28 @@ function payListHtml(pays){
     return '<li><span class="no">'+(i+1)+'</span>'+esc(x)+'</li>';
   }).join("") + '</ol>';
 }
+function reportText(q, out){
+  var shown = out && out.results && out.results.length
+    ? out.results.map(function(r){return r.name+" "+(r.plan?("切「"+r.plan+"」"):"不適用")+" "+r.rate+"%";}).join("；")
+    : "查無結果";
+  return "[CUBE回報] "+(q||"（未查詢）")+"\n查詢店名："+(q||"")+"\n頁面顯示："+shown+
+    "\n資料版本："+CUBE_META.version+"（"+CUBE_META.updated+" 查核）\n哪裡錯了（請補充）：";
+}
+function updateReport(q, out){
+  var bar=$("reportBar"); if(!bar) return;
+  bar.style.display = q ? "block" : "none";
+  if(!q) return;
+  var text=reportText(q,out);
+  var lines=text.split("\n");
+  $("reportMail").href="mailto:pan-muse-5866@muse.ai?subject="+encodeURIComponent(lines[0])+
+    "&body="+encodeURIComponent(lines.slice(1).join("\n"));
+  $("reportCopy").onclick=function(){
+    var btn=this;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent="已複製"; setTimeout(function(){btn.textContent="複製回報內容";},1500);
+    });
+  };
+}
 function run(){
   var todayPeriod = periodForDate(new Date());
   var sel = $("period").value;
@@ -535,7 +570,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-21 v14.9";
+    " · 介面 2026-12-21 v15.0";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
@@ -543,6 +578,7 @@ function run(){
   var out = recommend($("q").value, {level: state.level, pay: "unknown",
     amount: amount, period: period});
   var box = $("results"), top = $("top");
+  updateReport($("q").value.trim(), out);
   state.topPlan = null; top.style.display="none"; document.body.classList.remove("has-plan");
   if (!$("q").value.trim()) {
     box.innerHTML = '<div class="empty">查不到店名？點餐廳／百貨／海外實體等類型查詢。</div>';
