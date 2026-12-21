@@ -1,0 +1,18 @@
+{
+ "name": "CUBE 方案查詢",
+ "short_name": "CUBE查詢",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#04382a",
+ "theme_color": "#04382a",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
