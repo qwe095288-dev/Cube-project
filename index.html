@@ -575,7 +575,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-21 v15.2";
+    " · 介面 2026-12-21 v15.3";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
@@ -663,7 +663,7 @@ $("copyBtn").onclick = function(){
     setTimeout(function(){btn.textContent="複製方案名稱"},1500);
   });
 };
-$("foot").innerHTML = "<b>iPhone 捷徑版</b>：<a href=\"https://www.icloud.com/shortcuts/44fb0c199cee4a32bc159a47ebcac114\" target=\"_blank\" rel=\"noopener\">安裝「CUBE方案速查」捷徑</a>，輸入店名直接出結果。<br><br>" +
+$("foot").innerHTML = "<b>iPhone 捷徑版</b>：<a href=\"https://www.icloud.com/shortcuts/2051cbb837564c51b7cc0a19fdb5e9aa\" target=\"_blank\" rel=\"noopener\">安裝「CUBE方案速查」捷徑</a>，輸入店名直接出結果。<br><br>" +
   "<b>免責聲明</b>：本工具為個人製作、僅供方便查詢，<b>非國泰世華官方工具</b>。" +
   "方案權益、指定通路與回饋內容，實際以 <a href=\"https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list?tab=tab1\" target=\"_blank\" rel=\"noopener\">CUBE 官方權益頁</a> 與 CUBE App 公告為準；" +
   "資料依官方頁與公開整理（"+CUBE_META.updated+" 查核），可能有誤差或未即時更新。" +
