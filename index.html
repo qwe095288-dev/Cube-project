@@ -382,7 +382,7 @@ add("全支付", "全支付國內通路", ["全支付合作通路|全支付通�
 exclude(["UNIQLO|優衣庫", "GU", "ZARA", "H&M", "Gap", "無印良品|MUJI", "lululemon"],
   "百貨店中櫃不算樂饗購指定百貨，簽單特店名是品牌本身；獨立門市也不在指定名單");
 exclude(["Apple Store|蘋果直營店"], "Apple Store 不在玩數位／樂饗購指定通路，一般消費 0.3%");
-exclude(["OK 超商|OKmart"], "OK 超商不在集精選／台塑家指定超商名單");
+exclude(["OK 超商|OKmart|OK|ok超商"], "OK 超商不在集精選／台塑家指定超商名單（集精選指定超商為 7-ELEVEN、全家；台塑家為 7-ELEVEN、全家、萊爾富），一般消費 0.3%，不用切方案");
 excludeP(["淘寶|天貓|Taobao"], "2027 上半年起玩數位移除淘寶／天貓，只剩一般消費 0.3%", ["2027H1"]);
 excludeP(["Booking.com|Booking", "Airbnb"], "2027 上半年起趣旅行移除；到店付款可改以海外實體認定", ["2027H1"]);
 excludeP(["IKEA 宜家家居|IKEA|宜家", "萬家福|家樂福|樂家康"],
@@ -423,7 +423,7 @@ function recommend(query, opts) {
       if (!k) return;
       if (k === q) score = Math.max(score, 100);
       else if (k.indexOf(q) === 0) score = Math.max(score, 80);
-      else if (k.indexOf(q) >= 0) score = Math.max(score, 60);
+      else if (k.indexOf(q) >= 0 && (q.length >= 3 || /[^a-z0-9]/.test(q))) score = Math.max(score, 60);
       else if (q.indexOf(k) >= 0 && k.length >= 2) score = Math.max(score, 50);
     });
     if (!score) return;
@@ -535,7 +535,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-21 v14.8";
+    " · 介面 2026-12-21 v14.9";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
@@ -582,6 +582,14 @@ function run(){
         best.note.split('；').map(function(x){return '<li>'+esc(x)+'</li>';}).join('') +
         '</ul></div>' : '') +
       '<div class="hint">每天限切換一次，切換後追溯當日 00:00 起的消費；先想今天最大筆是不是這筆。分期付款僅 0.3%。結果僅供參考，以 CUBE 官方公告為準。</div>';
+  } else if (exact.length && !exact[0].plan) {
+    top.style.display="block";
+    top.innerHTML = '<div class="eyebrow">不用切方案</div>' +
+      '<div class="planrow"><div class="plan">一般消費</div>' +
+      '<div class="ratebadge">0.3%</div></div>' +
+      '<div class="rate">'+esc(exact[0].name)+'</div>' +
+      (exact[0].note ? '<div class="notes"><div class="paytitle">注意事項：</div><ul><li>'+esc(exact[0].note)+'</li></ul></div>' : '') +
+      '<div class="hint">結果僅供參考，以 CUBE 官方公告為準。</div>';
   }
   box.innerHTML = '<p class="section">全部結果（'+out.results.length+'）· 依回饋率排序</p>' +
   out.results.map(function(r){
