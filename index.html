@@ -535,11 +535,16 @@ function payListHtml(pays){
     return '<li><span class="no">'+(i+1)+'</span>'+esc(x)+'</li>';
   }).join("") + '</ol>';
 }
+function cleanReportField(t, max){
+  return String(t||"").replace(/[\u0000-\u001f\u007f]+/g," ").slice(0,max);
+}
 function reportText(q, out){
+  q = cleanReportField(q, 40);
   var shown = out && out.results && out.results.length
     ? out.results.map(function(r){return r.name+" "+(r.plan?("切「"+r.plan+"」"):"不適用")+" "+r.rate+"%";}).join("；")
     : "查無結果";
-  return "[CUBE回報] "+(q||"（未查詢）")+"\n查詢店名："+(q||"")+"\n頁面顯示："+shown+
+  shown = cleanReportField(shown, 300);
+  return "[CUBE回報] "+(q||"（未查詢）")+"\n查詢店名："+q+"\n頁面顯示："+shown+
     "\n資料版本："+CUBE_META.version+"（"+CUBE_META.updated+" 查核）\n哪裡錯了（請補充）：";
 }
 function updateReport(q, out){
@@ -570,7 +575,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-21 v15.0";
+    " · 介面 2026-12-21 v15.1";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
