@@ -524,7 +524,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-21 v14.2";
+    " · 介面 2026-12-21 v14.3";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
@@ -568,7 +568,7 @@ function run(){
       (best.note ? '<div class="notes"><div class="paytitle">注意事項：</div><ul>' +
         best.note.split('；').map(function(x){return '<li>'+esc(x)+'</li>';}).join('') +
         '</ul></div>' : '') +
-      '<div class="hint">每天限切換一次，切換後追溯當日 00:00 起的消費；先想今天最大筆是不是這筆。分期付款僅 0.3%。</div>';
+      '<div class="hint">每天限切換一次，切換後追溯當日 00:00 起的消費；先想今天最大筆是不是這筆。分期付款僅 0.3%。結果僅供參考，以 CUBE 官方公告為準。</div>';
   }
   box.innerHTML = '<p class="section">全部結果（'+out.results.length+'）· 依回饋率排序</p>' +
   out.results.map(function(r){
@@ -600,7 +600,10 @@ $("copyBtn").onclick = function(){
     setTimeout(function(){btn.textContent="複製方案名稱"},1500);
   });
 };
-$("foot").innerHTML = "非官方工具，資料依國泰世華 CUBE 權益方案頁與公開整理（"+CUBE_META.updated+" 查核），" +
+$("foot").innerHTML = "<b>免責聲明</b>：本工具為個人製作、僅供方便查詢，<b>非國泰世華官方工具</b>。" +
+  "方案權益、指定通路與回饋內容，實際以 <a href=\"https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list?tab=tab1\" target=\"_blank\" rel=\"noopener\">CUBE 官方權益頁</a> 與 CUBE App 公告為準；" +
+  "資料依官方頁與公開整理（"+CUBE_META.updated+" 查核），可能有誤差或未即時更新。" +
+  "切換方案前請自行確認，查詢結果不保證取得預期回饋；依本工具切換而未拿到高回饋，製作者不負賠償責任。" +
   "實際回饋以 CUBE App 顯示與簽單特店名稱／MCC 認定為準。分期付款僅一般消費 0.3%；" +
   "指定消費限直接刷卡或 Apple Pay 等國際 Pay（全支付、PX Pay、OPEN 錢包、My FamiPay 僅限資料中標示的通路）。" +
   "搜尋在本機完成，不上傳店名。";
