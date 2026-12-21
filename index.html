@@ -86,8 +86,17 @@ border:1px solid var(--accent);color:var(--accent);font-size:13px;font-weight:70
 .tag.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
 .tag.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .empty{color:var(--muted);padding:8px 0;font-size:13px;line-height:1.6;text-align:center}
-.empty .chips{margin:12px 0;text-align:left}
-.empty .chips button{justify-content:center}
+.fbcard{background:var(--card);border-radius:22px;padding:22px 20px;box-shadow:0 2px 10px rgba(20,40,32,.08);text-align:left}
+.fbcard h2{margin:0 0 8px;font-size:21px;line-height:1.4;color:var(--text)}
+.fbcard .fbsub{margin:0 0 18px;font-size:14px;line-height:1.7;color:var(--muted)}
+.fbcard .fbq{margin:0 0 12px;font-size:16px;font-weight:800;color:var(--text)}
+.fbgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.fbgrid button{min-height:60px;padding:10px 8px;border:0;border-radius:16px;background:var(--accent-bg);
+ color:var(--text);font-size:16px;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.fbgrid button:active{background:var(--accent);color:#fff}
+.fbnote{margin:0;padding:14px;border-radius:14px;background:var(--bg);font-size:13.5px;line-height:1.7;color:var(--muted)}
+.fbnote b{color:var(--text)}
+@media (prefers-color-scheme:dark){.fbcard{box-shadow:none;border:1px solid #26332c}}
 details{margin-top:24px;border-top:1px solid var(--line);padding-top:4px}
 summary{min-height:48px;display:flex;align-items:center;font-size:15px;font-weight:700;cursor:pointer}
 summary .sum{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
@@ -524,7 +533,7 @@ function run(){
     banner.textContent="▲ 2027/1/1 起集精選砍 7-ELEVEN、全聯、IKEA，趣旅行砍 Booking／Airbnb，本頁自動切換。";
   }
   $("sub").textContent = CUBE_META.periods[period].label + "權益 · 資料 " + CUBE_META.version +
-    " · 介面 2026-12-21 v14.3";
+    " · 介面 2026-12-21 v14.4";
   $("sum").textContent = "Level " + state.level +
     ($("amount").value ? " · NT$" + $("amount").value : "");
   $("clear").style.display = $("q").value ? "block" : "none";
@@ -539,14 +548,16 @@ function run(){
   }
   if (!out.results.length) {
     var qv = esc($("q").value.trim());
-    box.innerHTML = '<div class="empty">「'+qv+'」不在指定店家名單裡。<br>' +
-      '餐飲、百貨、海外實體是看消費類型（MCC）認定的。它比較接近哪一種？' +
-      '<div class="chips">' +
+    box.innerHTML = '<section class="fbcard"><h2>「'+qv+'」不在指定店家名單裡</h2>' +
+      '<p class="fbsub">餐飲、百貨、海外實體是看消費類型（MCC）認定的，不看店名。</p>' +
+      '<p class="fbq">它比較接近哪一種？</p>' +
+      '<div class="fbgrid">' +
       '<button data-fb="餐廳">餐廳／手搖飲</button>' +
       '<button data-fb="百貨">百貨／購物中心</button>' +
       '<button data-fb="海外實體">海外實體店</button>' +
       '<button data-fb="加油">加油站</button>' +
-      '</div>都不是的話，就是一般消費 0.3%，不用切方案。例外：便利超商、全聯、大全聯、稅款、學費、公用事業費、悠遊卡／一卡通／icash 加值等不算一般消費，未切對方案可能 0 回饋。</div>';
+      '</div><p class="fbnote"><b>都不是的話，就是一般消費 0.3%，不用切方案。</b><br>' +
+      '例外：便利超商、全聯、大全聯、稅款、學費、公用事業費、悠遊卡／一卡通／icash 加值等不算一般消費，未切對方案可能 0 回饋。</p></section>';
     box.querySelectorAll("[data-fb]").forEach(function(b){
       b.onclick=function(){$("q").value=b.dataset.fb; setFocus(true); run(); window.scrollTo(0,0);};
     });
